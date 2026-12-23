@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Desh Dekhi logo">
+  <rect width="64" height="64" rx="14" fill="#006A4E" />
+  <circle cx="29" cy="32" r="14" fill="#C8102E" />
+  <path d="M40 16 L44 20 L34 46 L29 44 Z" fill="#FAF7F0" opacity="0.9" />
+</svg>

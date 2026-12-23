@@ -1,0 +1,112 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & COLOR SCHEME
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #FAF7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F2EDE1;
+  --color-text: #1E2421;
+  --color-muted: #56615C;
+  --color-primary: #006A4E;
+  --color-primary-dark: #004D39;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C8102E;
+  --color-on-accent: #FFFFFF;
+  --color-border: #DDD6C7;
+  --color-shadow: rgba(16, 22, 19, 0.08);
+  --color-badge-bg: #E3F3ED;
+  --color-badge-text: #004D39;
+  --color-note-bg: #FFF7EB;
+  --color-note-border: #D9822B;
+
+  --font-sans: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --max-width: 1140px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #101613;
+    --color-surface: #19221E;
+    --color-surface-alt: #212C27;
+    --color-text: #ECE8DF;
+    --color-muted: #A9B4AE;
+    --color-primary: #5CC4A0;
+    --color-primary-dark: #7AD6B7;
+    --color-on-primary: #0D1814;
+    --color-accent: #FF6B75;
+    --color-on-accent: #1B090B;
+    --color-border: #2C3933;
+    --color-shadow: rgba(0, 0, 0, 0.35);
+    --color-badge-bg: #16372C;
+    --color-badge-text: #95E2C6;
+    --color-note-bg: #272117;
+    --color-note-border: #E09B4B;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #101613;
+  --color-surface: #19221E;
+  --color-surface-alt: #212C27;
+  --color-text: #ECE8DF;
+  --color-muted: #A9B4AE;
+  --color-primary: #5CC4A0;
+  --color-primary-dark: #7AD6B7;
+  --color-on-primary: #0D1814;
+  --color-accent: #FF6B75;
+  --color-on-accent: #1B090B;
+  --color-border: #2C3933;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-badge-bg: #16372C;
+  --color-badge-text: #95E2C6;
+  --color-note-bg: #272117;
+  --color-note-border: #E09B4B;
+}
+
+/* ==========================================================================
+   2. RESET & BASE TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

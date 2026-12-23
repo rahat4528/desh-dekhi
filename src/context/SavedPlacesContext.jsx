@@ -1,0 +1,108 @@
+import { createContext, useCallback, useEffect, useState } from 'react';
+import { PLACES } from '../data/places';
+
+const WISHLIST_KEY = 'jk_wishlist';
+const VISITED_KEY = 'jk_visited';
+const VALID_PLACE_IDS = new Set(PLACES.map((place) => place.id));
+
+export const SavedPlacesContext = createContext(null);
+
+/**
+ * Safely reads a list of known place IDs from localStorage.
+ * Corrupted JSON, non-array values, and unknown IDs are ignored so bad storage never crashes the app.
+ */
+function readSavedIds(storageKey) {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const uniqueValid = [];
+    const seen = new Set();
+    for (const item of parsed) {
+      if (typeof item === 'string' && VALID_PLACE_IDS.has(item) && !seen.has(item)) {
+        seen.add(item);
+        uniqueValid.push(item);
+      }
+    }
+    return uniqueValid;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Safely persists an ID array to localStorage (ignores private-mode or quota errors).
+ */
+function writeSavedIds(storageKey, ids) {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify(ids));
+  } catch {
+    /* Storage may be unavailable in restricted browsing modes */
+  }
+}
+
+export function SavedPlacesProvider({ children }) {
+  const [wishlistIds, setWishlistIds] = useState(() => readSavedIds(WISHLIST_KEY));
+  const [visitedIds, setVisitedIds] = useState(() => readSavedIds(VISITED_KEY));
+
+  useEffect(() => {
+    writeSavedIds(WISHLIST_KEY, wishlistIds);
+  }, [wishlistIds]);
+
+  useEffect(() => {
+    writeSavedIds(VISITED_KEY, visitedIds);
+  }, [visitedIds]);
+
+  // Keep state synced if another browser tab updates localStorage
+  useEffect(() => {
+    function handleStorage(event) {
+      if (event.key === WISHLIST_KEY) {
+        setWishlistIds(readSavedIds(WISHLIST_KEY));
+      } else if (event.key === VISITED_KEY) {
+        setVisitedIds(readSavedIds(VISITED_KEY));
+      }
+    }
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  const toggleWishlist = useCallback((placeId) => {
+    if (!VALID_PLACE_IDS.has(placeId)) return;
+    setWishlistIds((prev) =>
+      prev.includes(placeId) ? prev.filter((id) => id !== placeId) : [...prev, placeId]
+    );
+  }, []);
+
+  const toggleVisited = useCallback((placeId) => {
+    if (!VALID_PLACE_IDS.has(placeId)) return;
+    setVisitedIds((prev) =>
+      prev.includes(placeId) ? prev.filter((id) => id !== placeId) : [...prev, placeId]
+    );
+  }, []);
+
+  const isWishlisted = useCallback(
+    (placeId) => wishlistIds.includes(placeId),
+    [wishlistIds]
+  );
+
+  const isVisited = useCallback(
+    (placeId) => visitedIds.includes(placeId),
+    [visitedIds]
+  );
+
+  return (
+    <SavedPlacesContext.Provider
+      value={{
+        wishlistIds,
+        visitedIds,
+        toggleWishlist,
+        toggleVisited,
+        isWishlisted,
+        isVisited,
+      }}
+    >
+      {children}
+    </SavedPlacesContext.Provider>
+  );
+}

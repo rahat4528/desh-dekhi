@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      /* Apply saved theme preference before first paint to prevent color flash */
+      try {
+        var savedTheme = localStorage.getItem('dd_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {
+        /* Ignore storage errors when site data is blocked */
+      }
+    </script>
+    <title>Desh Dekhi (দেশ দেখি) | Let's see our country</title>
+    <meta
+      name="description"
+      content="Desh Dekhi (দেশ দেখি) — A season-wise travel guide to 24 destinations across all 8 divisions of Bangladesh. Find where to go and when."
+    />
+    <meta property="og:title" content="Desh Dekhi (দেশ দেখি) — Season-Wise Travel Guide to Bangladesh" />
+    <meta
+      property="og:description"
+      content="Explore 24 destinations across Bangladesh's 8 divisions, filter by season, and keep your own wishlist and visited list."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
