@@ -1,3 +1,121 @@
+import { Link } from 'react-router-dom';
+import { CATEGORIES, DIVISIONS, PLACES } from '../data/places';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { getCurrentMonthNumber, getInSeasonPlaces, getMonthName } from '../utils/season';
+import { Hero } from '../components/Hero';
+import { PlaceGrid } from '../components/PlaceGrid';
+
 export default function Home() {
-  return <main id="main-content"><h1>Desh Dekhi</h1></main>;
+  useDocumentTitle('');
+
+  const currentMonth = getCurrentMonthNumber();
+  const currentMonthName = getMonthName(currentMonth);
+  const inSeasonPlaces = getInSeasonPlaces(PLACES, currentMonth, 6);
+  const featuredPlaces = PLACES.filter((place) => place.featured).slice(0, 6);
+
+  const divisionCounts = DIVISIONS.map((division) => ({
+    ...division,
+    count: PLACES.filter((place) => place.division === division.name).length,
+  }));
+
+  return (
+    <main id="main-content" tabIndex={-1}>
+      <Hero />
+
+      <section className="stats-strip" aria-label="Collection summary">
+        <div className="container stats-grid">
+          <div className="stat-card">
+            <span className="stat-value">{PLACES.length}</span>
+            <span className="stat-label">Tourist Places</span>
+          </div>
+          <div className="stat-card">
+            <span className="stat-value">{DIVISIONS.length}</span>
+            <span className="stat-label">Divisions</span>
+          </div>
+          <div className="stat-card">
+            <span className="stat-value">{CATEGORIES.length}</span>
+            <span className="stat-label">Categories</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2>Good to visit in {currentMonthName}</h2>
+              <p className="section-subtitle">
+                Destinations currently in their recommended travel season, featured picks first.
+              </p>
+            </div>
+            <Link to="/places?month=this" className="section-link">
+              View all in-season →
+            </Link>
+          </div>
+
+          {inSeasonPlaces.length > 0 ? (
+            <PlaceGrid places={inSeasonPlaces} />
+          ) : (
+            <div className="empty-state">
+              <p>
+                No destinations are marked as peak season for {currentMonthName}. Explore all{' '}
+                {PLACES.length} places to plan an upcoming trip.
+              </p>
+              <Link to="/places" className="btn btn-primary">
+                Browse all places
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2>Featured places</h2>
+              <p className="section-subtitle">
+                Six signature destinations across heritage, beaches, hills, and nature.
+              </p>
+            </div>
+            <Link to="/places" className="section-link">
+              Explore all {PLACES.length} places →
+            </Link>
+          </div>
+          <PlaceGrid places={featuredPlaces} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2>Explore by division</h2>
+              <p className="section-subtitle">
+                Browse destinations across all eight administrative divisions of Bangladesh.
+              </p>
+            </div>
+          </div>
+
+          <div className="division-grid">
+            {divisionCounts.map((division) => (
+              <Link
+                key={division.name}
+                to={`/places?division=${encodeURIComponent(division.name)}`}
+                className="division-card"
+              >
+                <span className="division-name">{division.name}</span>
+                <span className="division-bn" lang="bn">
+                  {division.nameBn}
+                </span>
+                <span className="division-count">
+                  {division.count} {division.count === 1 ? 'place' : 'places'}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
