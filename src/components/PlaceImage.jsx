@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CATEGORY_COLORS } from '../data/places';
 
 export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [place.image]);
   const bgColor = CATEGORY_COLORS[place.category] ?? '#006A4E';
   const showPhoto = Boolean(place.image) && !hasError;
 
