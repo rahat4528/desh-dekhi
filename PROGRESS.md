@@ -1,0 +1,49 @@
+# Execution Progress — Desh Dekhi / Jabo Kothay?
+
+## Phase 0 Audit Against Master Execution Prompt
+
+| Area | Status | Notes |
+| :--- | :--- | :--- |
+| Tooling (`engines`, `.nvmrc`, `lint`, RTL, `jsdom`, CI) | MISSING | Vite/React/Vitest present; missing ESLint script, RTL, jsdom, `.nvmrc`, `engines`, `.github/workflows/ci.yml` |
+| `src/data/places.js` (24 places, descriptions, highlights, notes) | PARTIAL | Core 24 places & counts match; missing `keywords` on places, `aliases` on `DIVISIONS`, and range text for `bestMonths` |
+| `F1` Search normalization (aliases, keywords, spaces/hyphens/dots/apostrophes) | PARTIAL | Basic NFC + lowercase works; missing punctuation stripping, `keywords`, division `aliases`, and Bangla division lookup |
+| `F2` Combined AND filters | DONE | Works across `q`, `division`, `category`, `month` |
+| `F3` URL single source of truth (`month=now`, case-insensitive, replace on typing only) | PARTIAL | Currently uses `month=this`, case-sensitive params, and `replace: true` on all filters |
+| `F4` Sorting (`featured` + A-Z, `az`, `season` + A-Z) | PARTIAL | `featured` sort lacks secondary A-Z tiebreaker |
+| `F5` Result count grammar | DONE | `"Showing 1 place"` / `"Showing N places"` |
+| `F6` "Good now" badge & pure season helpers | DONE | Pure functions take `month` parameter |
+| `F7` Wishlist & visited (`jk_wishlist`, `jk_visited`, Context, cards + details) | PARTIAL | Details toggle & corrupt-storage guard work; missing save buttons on `PlaceCard` |
+| `F8` Surprise me | DONE | Opens random in-season place |
+| `F9` Share button (`navigator.share`, clipboard, text fallback, no `alert()`) | DONE | Needs extraction to `ShareButton.jsx` and automated test |
+| `F10` Dark mode (`jk_theme`, no FOUC, dark button text `#101613`) | PARTIAL | Uses `dd_theme` instead of `jk_theme`; dark primary text is `#0C1814` instead of `#101613` |
+| `F11` Invalid place id -> 404 | DONE | Renders `NotFound` |
+| `F12` SPA refresh & `vercel.json` headers | PARTIAL | `vercel.json` rewrite exists; missing security headers |
+| `F13` ScrollToTop on pathname change only | DONE | Implemented in `ScrollToTop.jsx` |
+| `F14` Unique document title per page | DONE | Implemented via `useDocumentTitle` |
+| `F15` Mobile menu close (link, Escape, wide resize) | PARTIAL | Closes on link/Escape; missing close when viewport becomes wide |
+| `F16` ErrorBoundary | MISSING | Not implemented yet |
+| `4.1` Home month preview select + `"See all"` + empty message | PARTIAL | Shows current month only; no month dropdown or exact empty message |
+| `4.2` Places clear button keeps sort | PARTIAL | Currently resets `sort` too |
+| `4.3` PlaceDetails related places (featured pref + reason label) | PARTIAL | Doesn't prefer featured for 3rd pick or label why each is shown |
+| `8` Accessibility (focus move on page change, contrast) | PARTIAL | Missing focus move to `#main-content` on pathname change; low contrast on `.month-box.is-good.is-current` |
+| `9` Project structure (`SortSelect`, `DivisionCard`, `SaveButtons`, `ShareButton`, `SurpriseButton`, `ThemeToggle`, `ErrorBoundary`, `related.js`, `src/tests/`) | PARTIAL | Several components bundled inline in pages; tests in `src/utils/` instead of `src/tests/` |
+| `13` Automated tests (data, search, related, RTL components) | PARTIAL | 11 Vitest tests exist; missing category/month/keyword/alias/RTL component tests |
+| `16-18` OG image (`1200x630`), screenshots, `LICENSE`, `FACTS.md`, `CI` | MISSING | Missing OG PNG, screenshots, `LICENSE`, `FACTS.md`, `.github/workflows/ci.yml` |
+
+---
+
+## Phase Checklist
+
+- [x] **Phase 0:** Inspect folder, audit against Master Execution Prompt, write `PROGRESS.md`
+- [ ] **Phase 1:** Setup: `engines`, `.nvmrc`, ESLint (`lint` script), RTL + `jsdom`, `ErrorBoundary`, `vercel.json` headers, `.github/workflows/ci.yml`, `public/images/`
+- [ ] **Phase 2:** Data and data tests (`keywords`, `aliases`, `bestMonths`, `FACTS.md`)
+- [ ] **Phase 3:** Core pages, search (`F1`–`F5`), URL state (`now`, case-insensitive, keep sort on clear), details (`related.js` with reason labels), 404
+- [ ] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
+- [ ] **Phase 5:** Design polish, responsive fixes, mobile menu wide-resize close
+- [ ] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
+- [ ] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)
+- [ ] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
+- [ ] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
+- [ ] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
+- [ ] **Phase 11:** Documentation (`README.md`, `LICENSE`, `FACTS.md`, `INTERVIEW_NOTES.md`, real screenshots)
+- [ ] **Phase 12:** Clean install verification (`delete node_modules and dist` -> `npm ci`, `npm run lint`, `npm test`, `npm run build`)
