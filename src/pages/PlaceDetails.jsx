@@ -3,10 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CATEGORY_COLORS, PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useSavedPlaces } from '../hooks/useSavedPlaces';
-import { getRelatedPlaces } from '../utils/filterPlaces';
+import { getRelatedPlaces } from '../utils/related';
 import { getCurrentMonthNumber, isInSeason } from '../utils/season';
 import { MonthStrip } from '../components/MonthStrip';
-import { PlaceGrid } from '../components/PlaceGrid';
+import { PlaceCard } from '../components/PlaceCard';
 import NotFound from './NotFound';
 
 export default function PlaceDetails() {
@@ -184,7 +184,11 @@ export default function PlaceDetails() {
 
       <section className="section related-section" aria-labelledby="related-heading">
         <h2 id="related-heading">You may also like</h2>
-        <PlaceGrid places={relatedPlaces} />
+        <div className="place-grid">
+          {relatedPlaces.map(({ place: relatedPlace, reason }) => (
+            <PlaceCard key={relatedPlace.id} place={relatedPlace} reason={reason} />
+          ))}
+        </div>
       </section>
     </main>
   );

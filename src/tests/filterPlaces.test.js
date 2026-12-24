@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, DIVISIONS, PLACES } from '../data/places';
-import { filterPlaces, getRelatedPlaces, parsePlaceFilters } from '../utils/filterPlaces';
+import { filterPlaces, parsePlaceFilters } from '../utils/filterPlaces';
+import { getRelatedPlaces } from '../utils/related';
 import { getInSeasonPlaces, isInSeason, pickSurprisePlace } from '../utils/season';
 
 describe('places dataset integrity', () => {
@@ -92,7 +93,7 @@ describe('related places', () => {
     for (const place of PLACES) {
       const related = getRelatedPlaces(PLACES, place);
       expect(related).toHaveLength(3);
-      const ids = related.map((p) => p.id);
+      const ids = related.map((item) => item.place.id);
       expect(new Set(ids).size).toBe(3);
       expect(ids).not.toContain(place.id);
     }

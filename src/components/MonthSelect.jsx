@@ -15,7 +15,7 @@ export function MonthSelect({ value, onChange, id = 'month-filter' }) {
         onChange={(event) => onChange(event.target.value)}
       >
         <option value="">Any month</option>
-        <option value="this">This month ({currentMonthName})</option>
+        <option value="now">This month ({currentMonthName})</option>
         {MONTHS.map((month) => (
           <option key={month.number} value={String(month.number)}>
             {month.name}

@@ -3,7 +3,7 @@ import { PlaceImage } from './PlaceImage';
 import { getCurrentMonthNumber, isInSeason } from '../utils/season';
 import { useSavedPlaces } from '../hooks/useSavedPlaces';
 
-export function PlaceCard({ place }) {
+export function PlaceCard({ place, reason = '' }) {
   const inSeason = isInSeason(place, getCurrentMonthNumber());
   const { isWishlisted, isVisited } = useSavedPlaces();
   const wishlisted = isWishlisted(place.id);
@@ -18,6 +18,7 @@ export function PlaceCard({ place }) {
           badgeText={inSeason ? 'Good now' : ''}
         />
         <div className="place-card-body">
+          {reason && <p className="place-card-reason">{reason}</p>}
           <h3 className="place-card-title">{place.name}</h3>
           <p className="place-card-bn" lang="bn">
             {place.nameBn}

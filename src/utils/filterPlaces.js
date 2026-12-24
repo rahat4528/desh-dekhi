@@ -1,38 +1,45 @@
 import { CATEGORIES, DIVISIONS } from '../data/places';
 import { getCurrentMonthNumber, isInSeason } from './season';
 
-const VALID_DIVISION_NAMES = new Set(DIVISIONS.map((d) => d.name));
-const VALID_CATEGORIES = new Set(CATEGORIES);
+const DIVISION_LOOKUP = new Map(
+  DIVISIONS.map((d) => [d.name.toLowerCase(), d.name])
+);
+const DIVISION_META_BY_NAME = new Map(DIVISIONS.map((d) => [d.name, d]));
+const CATEGORY_LOOKUP = new Map(
+  CATEGORIES.map((c) => [c.toLowerCase(), c])
+);
 const VALID_SORTS = new Set(['featured', 'az', 'season']);
 
 /**
- * Normalizes text for bilingual (English + Bangla) search comparisons.
- * NFC normalization ensures combined Bangla vowel signs match consistently across keyboards/OSes.
+ * Normalizes query and destination text for bilingual search:
+ * - NFC normalization ensures Bangla composed/decomposed characters match consistently
+ * - Lowercasing + stripping spaces, hyphens, dots, and straight/curly apostrophes lets
+ *   "Cox's", "Cox’s", and "coxsbazar" match smoothly without building RegExps from user input.
  */
 export function normalizeText(value) {
   return String(value ?? '')
-    .trim()
     .normalize('NFC')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[\s\-.'’]/g, '');
 }
 
 /**
- * Parses URLSearchParams into validated filter values.
- * Invalid URL values fall back safely to defaults so shared or hand-edited URLs never break the UI.
+ * Parses URLSearchParams case-insensitively into validated filter values.
+ * Invalid URL values fall back safely to defaults so shared or hand-edited URLs never break.
  */
 export function parsePlaceFilters(searchParams) {
   const rawQ = searchParams.get('q') ?? '';
-  const rawDivision = searchParams.get('division') ?? '';
-  const rawCategory = searchParams.get('category') ?? '';
-  const rawMonth = searchParams.get('month') ?? '';
-  const rawSort = searchParams.get('sort') ?? '';
+  const rawDivision = (searchParams.get('division') ?? '').trim().toLowerCase();
+  const rawCategory = (searchParams.get('category') ?? '').trim().toLowerCase();
+  const rawMonth = (searchParams.get('month') ?? '').trim().toLowerCase();
+  const rawSort = (searchParams.get('sort') ?? '').trim().toLowerCase();
 
-  const division = VALID_DIVISION_NAMES.has(rawDivision) ? rawDivision : '';
-  const category = VALID_CATEGORIES.has(rawCategory) ? rawCategory : '';
+  const division = DIVISION_LOOKUP.get(rawDivision) ?? '';
+  const category = CATEGORY_LOOKUP.get(rawCategory) ?? '';
 
   let month = '';
-  if (rawMonth === 'this') {
-    month = 'this';
+  if (rawMonth === 'now') {
+    month = 'now';
   } else if (rawMonth !== '') {
     const parsed = Number(rawMonth);
     if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 12) {
@@ -53,7 +60,7 @@ export function parsePlaceFilters(searchParams) {
 
 /**
  * Filters and sorts places using AND logic across query, division, category, and month.
- * Accept currentMonth so tests can verify any month deterministically.
+ * Accepting currentMonth keeps season sorting and "now" filtering deterministic in tests.
  */
 export function filterPlaces(
   places,
@@ -63,7 +70,7 @@ export function filterPlaces(
   const normalizedQuery = normalizeText(q);
 
   const monthNumber =
-    month === 'this'
+    month === 'now'
       ? currentMonth
       : month !== ''
         ? Number(month)
@@ -80,12 +87,17 @@ export function filterPlaces(
       return false;
     }
     if (normalizedQuery) {
+      const divisionMeta = DIVISION_META_BY_NAME.get(place.division);
       const searchableFields = [
         place.name,
         place.nameBn,
         place.district,
         place.division,
+        divisionMeta?.nameBn ?? '',
+        ...(divisionMeta?.aliases ?? []),
+        ...(place.keywords ?? []),
       ];
+
       const matches = searchableFields.some((field) =>
         normalizeText(field).includes(normalizedQuery)
       );
@@ -105,44 +117,16 @@ export function filterPlaces(
       const aInSeason = isInSeason(a, currentMonth) ? 1 : 0;
       const bInSeason = isInSeason(b, currentMonth) ? 1 : 0;
       if (bInSeason !== aInSeason) return bInSeason - aInSeason;
-      return Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name);
+      return a.name.localeCompare(b.name);
     });
   } else {
-    // Default "featured" sort: featured places first, preserving data order
-    sorted.sort((a, b) => Number(b.featured) - Number(a.featured));
+    // Default "featured" sort: featured places first, then alphabetically A to Z
+    sorted.sort((a, b) => {
+      const featuredDiff = Number(b.featured) - Number(a.featured);
+      if (featuredDiff !== 0) return featuredDiff;
+      return a.name.localeCompare(b.name);
+    });
   }
 
   return sorted;
-}
-
-/**
- * Returns exactly 3 related places:
- * - the other 2 places from the same division
- * - plus 1 place from a different division with the same category (or another division fallback if none shares the category)
- */
-export function getRelatedPlaces(places, currentPlace) {
-  if (!currentPlace) return [];
-
-  const sameDivisionOthers = places
-    .filter((p) => p.division === currentPlace.division && p.id !== currentPlace.id)
-    .slice(0, 2);
-
-  const usedIds = new Set([currentPlace.id, ...sameDivisionOthers.map((p) => p.id)]);
-
-  const sameCategoryDifferentDivision = places.find(
-    (p) =>
-      !usedIds.has(p.id) &&
-      p.division !== currentPlace.division &&
-      p.category === currentPlace.category
-  );
-
-  const fallbackDifferentDivision =
-    sameCategoryDifferentDivision ??
-    places.find((p) => !usedIds.has(p.id) && p.division !== currentPlace.division);
-
-  if (fallbackDifferentDivision) {
-    return [...sameDivisionOthers, fallbackDifferentDivision];
-  }
-
-  return sameDivisionOthers;
 }

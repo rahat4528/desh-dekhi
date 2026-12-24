@@ -48,7 +48,7 @@ export default function Home() {
                 Destinations currently in their recommended travel season, featured picks first.
               </p>
             </div>
-            <Link to="/places?month=this" className="section-link">
+            <Link to="/places?month=now" className="section-link">
               View all in-season →
             </Link>
           </div>

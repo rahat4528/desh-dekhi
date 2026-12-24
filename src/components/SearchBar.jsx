@@ -1,4 +1,12 @@
+import { useRef } from 'react';
+
 export function SearchBar({ value, onChange, id = 'places-search', label = 'Search places' }) {
+  const isComposingRef = useRef(false);
+
+  function handleChange(event) {
+    onChange(event.target.value, { isComposing: isComposingRef.current });
+  }
+
   return (
     <div className="search-field">
       <label htmlFor={id} className="filter-label">
@@ -10,14 +18,21 @@ export function SearchBar({ value, onChange, id = 'places-search', label = 'Sear
           type="search"
           className="search-input"
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={handleChange}
+          onCompositionStart={() => {
+            isComposingRef.current = true;
+          }}
+          onCompositionEnd={(event) => {
+            isComposingRef.current = false;
+            onChange(event.currentTarget.value, { isComposing: false });
+          }}
           placeholder="Search by English/Bangla name, district, or division..."
         />
         {value && (
           <button
             type="button"
             className="search-clear-btn"
-            onClick={() => onChange('')}
+            onClick={() => onChange('', { isComposing: false })}
             aria-label="Clear search text"
           >
             Clear
