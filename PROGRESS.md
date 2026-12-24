@@ -38,7 +38,7 @@
 - [x] **Phase 1:** Setup: `engines`, `.nvmrc`, ESLint (`lint` script), RTL + `jsdom`, `ErrorBoundary`, `vercel.json` headers, `.github/workflows/ci.yml`, `public/images/`
 - [x] **Phase 2:** Data and data tests (`keywords`, `aliases`, `bestMonths`, `FACTS.md`)
 - [x] **Phase 3:** Core pages, search (`F1`–`F5`), URL state (`now`, case-insensitive, keep sort on clear), details (`related.js` with reason labels), 404
-- [ ] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
+- [x] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
 - [ ] **Phase 5:** Design polish, responsive fixes, mobile menu wide-resize close
 - [ ] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
 - [ ] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)

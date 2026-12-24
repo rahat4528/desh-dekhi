@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CATEGORY_COLORS, PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useSavedPlaces } from '../hooks/useSavedPlaces';
 import { getRelatedPlaces } from '../utils/related';
 import { getCurrentMonthNumber, isInSeason } from '../utils/season';
 import { MonthStrip } from '../components/MonthStrip';
 import { PlaceCard } from '../components/PlaceCard';
+import { SaveButtons } from '../components/SaveButtons';
+import { ShareButton } from '../components/ShareButton';
 import NotFound from './NotFound';
 
 export default function PlaceDetails() {
@@ -16,19 +17,14 @@ export default function PlaceDetails() {
 
   useDocumentTitle(place ? place.name : 'Page Not Found');
 
-  const { isWishlisted, isVisited, toggleWishlist, toggleVisited } = useSavedPlaces();
-  const [shareState, setShareState] = useState({ id: '', message: '' });
   const [failedImageId, setFailedImageId] = useState('');
 
   if (!place) {
     return <NotFound />;
   }
 
-  const shareStatus = shareState.id === place.id ? shareState.message : '';
   const imageError = failedImageId === place.id;
   const inSeason = isInSeason(place, getCurrentMonthNumber());
-  const wishlisted = isWishlisted(place.id);
-  const visited = isVisited(place.id);
   const relatedPlaces = getRelatedPlaces(PLACES, place);
   const headerColor = CATEGORY_COLORS[place.category] ?? '#006A4E';
 
@@ -41,37 +37,6 @@ export default function PlaceDetails() {
     }
   }
 
-  async function handleShare() {
-    const shareUrl = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `${place.name} — Desh Dekhi`,
-          text: place.shortDescription,
-          url: shareUrl,
-        });
-        setShareState({ id: place.id, message: 'Shared' });
-        return;
-      } catch (error) {
-        if (error && error.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        setShareState({ id: place.id, message: 'Link copied' });
-        return;
-      } catch {
-        /* Fall through to text fallback below */
-      }
-    }
-
-    setShareState({ id: place.id, message: `Copy this link: ${shareUrl}` });
-  }
-
   return (
     <main id="main-content" className="container page-content" tabIndex={-1}>
       <div className="details-topbar">
@@ -79,33 +44,13 @@ export default function PlaceDetails() {
           ← Back
         </button>
         <div className="details-actions">
-          <button
-            type="button"
-            className={`btn ${wishlisted ? 'btn-primary' : 'btn-outline'}`}
-            aria-pressed={wishlisted}
-            onClick={() => toggleWishlist(place.id)}
-          >
-            {wishlisted ? 'In wishlist ✓' : 'Add to wishlist'}
-          </button>
-          <button
-            type="button"
-            className={`btn ${visited ? 'btn-primary' : 'btn-outline'}`}
-            aria-pressed={visited}
-            onClick={() => toggleVisited(place.id)}
-          >
-            {visited ? 'Visited ✓' : 'Mark as visited'}
-          </button>
-          <button type="button" className="btn btn-outline" onClick={handleShare}>
-            Share
-          </button>
+          <SaveButtons placeId={place.id} placeName={place.name} />
+          <ShareButton
+            title={`${place.name} — Desh Dekhi`}
+            text={place.shortDescription}
+          />
         </div>
       </div>
-
-      {shareStatus && (
-        <p className="share-feedback" role="status" aria-live="polite">
-          {shareStatus}
-        </p>
-      )}
 
       <article className="details-article">
         <header

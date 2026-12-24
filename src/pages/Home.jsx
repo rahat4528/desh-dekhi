@@ -1,16 +1,18 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES, DIVISIONS, PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { getCurrentMonthNumber, getInSeasonPlaces, getMonthName } from '../utils/season';
+import { MONTHS, getCurrentMonthNumber, getInSeasonPlaces, getMonthName } from '../utils/season';
 import { Hero } from '../components/Hero';
 import { PlaceGrid } from '../components/PlaceGrid';
+import { DivisionCard } from '../components/DivisionCard';
 
 export default function Home() {
   useDocumentTitle('');
 
-  const currentMonth = getCurrentMonthNumber();
-  const currentMonthName = getMonthName(currentMonth);
-  const inSeasonPlaces = getInSeasonPlaces(PLACES, currentMonth, 6);
+  const [selectedMonth, setSelectedMonth] = useState(() => getCurrentMonthNumber());
+  const selectedMonthName = getMonthName(selectedMonth);
+  const inSeasonPlaces = getInSeasonPlaces(PLACES, selectedMonth, 6);
   const featuredPlaces = PLACES.filter((place) => place.featured).slice(0, 6);
 
   const divisionCounts = DIVISIONS.map((division) => ({
@@ -43,14 +45,33 @@ export default function Home() {
         <div className="container">
           <div className="section-header">
             <div>
-              <h2>Good to visit in {currentMonthName}</h2>
+              <h2>Good to visit in {selectedMonthName}</h2>
               <p className="section-subtitle">
-                Destinations currently in their recommended travel season, featured picks first.
+                Destinations in their recommended travel season, featured picks first.
               </p>
             </div>
-            <Link to="/places?month=now" className="section-link">
-              View all in-season →
-            </Link>
+            <div className="section-controls">
+              <div className="inline-select">
+                <label htmlFor="home-month-preview" className="inline-select-label">
+                  Preview month
+                </label>
+                <select
+                  id="home-month-preview"
+                  className="select-input"
+                  value={selectedMonth}
+                  onChange={(event) => setSelectedMonth(Number(event.target.value))}
+                >
+                  {MONTHS.map((month) => (
+                    <option key={month.number} value={month.number}>
+                      {month.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Link to={`/places?month=${selectedMonth}`} className="section-link">
+                See all →
+              </Link>
+            </div>
           </div>
 
           {inSeasonPlaces.length > 0 ? (
@@ -58,8 +79,8 @@ export default function Home() {
           ) : (
             <div className="empty-state">
               <p>
-                No destinations are marked as peak season for {currentMonthName}. Explore all{' '}
-                {PLACES.length} places to plan an upcoming trip.
+                None of our places is at its best in {selectedMonthName}. Pick another month or
+                browse all places.
               </p>
               <Link to="/places" className="btn btn-primary">
                 Browse all places
@@ -99,19 +120,11 @@ export default function Home() {
 
           <div className="division-grid">
             {divisionCounts.map((division) => (
-              <Link
+              <DivisionCard
                 key={division.name}
-                to={`/places?division=${encodeURIComponent(division.name)}`}
-                className="division-card"
-              >
-                <span className="division-name">{division.name}</span>
-                <span className="division-bn" lang="bn">
-                  {division.nameBn}
-                </span>
-                <span className="division-count">
-                  {division.count} {division.count === 1 ? 'place' : 'places'}
-                </span>
-              </Link>
+                division={division}
+                count={division.count}
+              />
             ))}
           </div>
         </div>

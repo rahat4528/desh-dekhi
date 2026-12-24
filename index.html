@@ -7,7 +7,7 @@
     <script>
       /* Apply saved theme preference before first paint to prevent color flash */
       try {
-        var savedTheme = localStorage.getItem('dd_theme');
+        var savedTheme = localStorage.getItem('jk_theme');
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedTheme;
           document.documentElement.dataset.theme = savedTheme;

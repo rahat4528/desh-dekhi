@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PLACES } from '../data/places';
-import { getCurrentMonthNumber, getMonthName, pickSurprisePlace } from '../utils/season';
+import { getCurrentMonthNumber, getMonthName } from '../utils/season';
+import { SurpriseButton } from './SurpriseButton';
 
 export function Hero() {
   const [query, setQuery] = useState('');
@@ -18,13 +18,6 @@ export function Hero() {
     }
   }
 
-  function handleSurpriseMe() {
-    const picked = pickSurprisePlace(PLACES, getCurrentMonthNumber());
-    if (picked) {
-      navigate(`/places/${picked.id}`);
-    }
-  }
-
   return (
     <section className="hero">
       <div className="container hero-inner">
@@ -35,7 +28,7 @@ export function Hero() {
           Desh Dekhi <span className="hero-title-bn" lang="bn">দেশ দেখি</span>
         </h1>
         <p className="hero-subtitle">
-          Let&apos;s see our country — find where to go in Bangladesh, and when.
+          Find where to go in Bangladesh, and when.
         </p>
 
         <form className="hero-search-form" role="search" onSubmit={handleSearchSubmit}>
@@ -54,13 +47,7 @@ export function Hero() {
             <button type="submit" className="btn btn-primary">
               Search
             </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={handleSurpriseMe}
-            >
-              Surprise me
-            </button>
+            <SurpriseButton />
           </div>
         </form>
       </div>

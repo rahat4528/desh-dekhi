@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const THEME_KEY = 'dd_theme';
+const THEME_KEY = 'jk_theme';
 
 function getSystemTheme() {
   if (typeof window === 'undefined' || !window.matchMedia) return 'light';

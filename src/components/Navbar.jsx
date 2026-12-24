@@ -1,20 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useTheme } from '../hooks/useTheme';
 import { useSavedPlaces } from '../hooks/useSavedPlaces';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
   const { pathname } = useLocation();
   const [openPath, setOpenPath] = useState(null);
-  const { theme, toggleTheme } = useTheme();
-  const { wishlistIds, visitedIds } = useSavedPlaces();
+  const { wishlistIds } = useSavedPlaces();
   const menuButtonRef = useRef(null);
 
-  // Derive open state from the current pathname so route changes close the drawer without an effect
   const menuOpen = openPath === pathname;
-  const savedCount = new Set([...wishlistIds, ...visitedIds]).size;
 
-  // Close mobile menu on Escape and return focus to the menu button
+  // Close mobile menu on Escape and when viewport widens to desktop layout
   useEffect(() => {
     if (!menuOpen) return undefined;
 
@@ -25,8 +22,24 @@ export function Navbar() {
       }
     }
 
+    const wideMedia = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+    function handleWideChange(event) {
+      if (event.matches) {
+        setOpenPath(null);
+      }
+    }
+
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    if (wideMedia) {
+      wideMedia.addEventListener('change', handleWideChange);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (wideMedia) {
+        wideMedia.removeEventListener('change', handleWideChange);
+      }
+    };
   }, [menuOpen]);
 
   const navLinkClass = ({ isActive }) =>
@@ -44,17 +57,7 @@ export function Navbar() {
         </Link>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
-            <span className="theme-toggle-text">
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </span>
-          </button>
+          <ThemeToggle />
 
           <button
             ref={menuButtonRef}
@@ -82,12 +85,12 @@ export function Navbar() {
             </li>
             <li>
               <NavLink to="/places" className={navLinkClass} onClick={() => setOpenPath(null)}>
-                All Places
+                Places
               </NavLink>
             </li>
             <li>
               <NavLink to="/my-places" className={navLinkClass} onClick={() => setOpenPath(null)}>
-                My Places{savedCount > 0 ? ` (${savedCount})` : ''}
+                My Places ({wishlistIds.length})
               </NavLink>
             </li>
             <li>
