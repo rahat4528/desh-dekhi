@@ -34,9 +34,9 @@ export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
         {badgeText && <span className="good-now-badge">{badgeText}</span>}
       </div>
       {variant === 'card' && (
-        <div className="place-color-header-title">
+        <div className="place-color-header-title" aria-hidden="true">
           <span className="header-place-name">{place.name}</span>
-          <span className="header-place-bn" lang="bn">
+          <span className="header-place-bn">
             {place.nameBn}
           </span>
         </div>

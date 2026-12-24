@@ -115,7 +115,7 @@ export default function Places() {
         <p className="result-count" aria-live="polite">
           {countText}
         </p>
-        {hasActiveFilters && (
+        {hasActiveFilters && filteredPlaces.length > 0 && (
           <button type="button" className="btn-link" onClick={clearFilters}>
             Clear search and filters
           </button>

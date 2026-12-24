@@ -41,7 +41,7 @@
 - [x] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
 - [x] **Phase 5:** Design polish, responsive fixes, mobile menu wide-resize close
 - [x] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
-- [ ] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)
+- [x] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)
 - [ ] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
 - [ ] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
 - [ ] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
