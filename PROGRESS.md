@@ -42,8 +42,8 @@
 - [x] **Phase 5:** Design polish, responsive fixes, mobile menu wide-resize close
 - [x] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
 - [x] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)
-- [ ] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
-- [ ] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
-- [ ] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
+- [x] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
+- [x] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
+- [x] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
 - [ ] **Phase 11:** Documentation (`README.md`, `LICENSE`, `FACTS.md`, `INTERVIEW_NOTES.md`, real screenshots)
 - [ ] **Phase 12:** Clean install verification (`delete node_modules and dist` -> `npm ci`, `npm run lint`, `npm test`, `npm run build`)

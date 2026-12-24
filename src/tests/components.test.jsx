@@ -186,4 +186,21 @@ describe('Component behavior tests', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Copy this link:/);
     expect(alertSpy).not.toHaveBeenCalled();
   });
+
+  it('keeps cursor position when typing in the middle of a search word', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(
+      '/places',
+      <Routes>
+        <Route path="/places" element={<Places />} />
+      </Routes>
+    );
+
+    const input = screen.getByLabelText('Search places');
+    await user.type(input, 'Sunbar');
+    await user.type(input, 'd', { initialSelectionStart: 3, initialSelectionEnd: 3 });
+
+    expect(input).toHaveValue('Sundbar');
+    expect(input.selectionStart).toBe(4);
+  });
 });

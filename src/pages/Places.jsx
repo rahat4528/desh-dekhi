@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -20,22 +19,8 @@ export default function Places() {
   const filters = parsePlaceFilters(searchParams);
   const currentMonth = getCurrentMonthNumber();
 
-  // Keep a local draft of the search box so cursor position & Bangla IME composition
-  // never jump during URL updates, syncing back whenever the URL changes externally (e.g. Back/Home).
-  const [searchDraft, setSearchDraft] = useState(filters.q);
-  const [prevUrlQ, setPrevUrlQ] = useState(filters.q);
-
-  if (filters.q !== prevUrlQ) {
-    setPrevUrlQ(filters.q);
-    setSearchDraft(filters.q);
-  }
-
   // Derive filtered results during render instead of copying them into state with useEffect
-  const filteredPlaces = filterPlaces(
-    PLACES,
-    { ...filters, q: searchDraft },
-    currentMonth
-  );
+  const filteredPlaces = filterPlaces(PLACES, filters, currentMonth);
 
   function updateFilter(key, value) {
     const next = new URLSearchParams(searchParams);
@@ -52,17 +37,7 @@ export default function Places() {
     setSearchParams(next, { replace: key === 'q' });
   }
 
-  function handleSearchChange(nextValue, { isComposing } = {}) {
-    setSearchDraft(nextValue);
-    if (!isComposing) {
-      setPrevUrlQ(nextValue);
-      updateFilter('q', nextValue);
-    }
-  }
-
   function clearFilters() {
-    setSearchDraft('');
-    setPrevUrlQ('');
     const next = new URLSearchParams();
     // Reset search, division, category, and month while preserving the user's chosen sort order
     if (filters.sort && filters.sort !== 'featured') {
@@ -72,7 +47,7 @@ export default function Places() {
   }
 
   const hasActiveFilters = Boolean(
-    searchDraft || filters.division || filters.category || filters.month
+    filters.q || filters.division || filters.category || filters.month
   );
 
   const countText = `Showing ${filteredPlaces.length} ${
@@ -90,7 +65,10 @@ export default function Places() {
 
       <section className="filters-panel" aria-label="Search and filter destinations">
         <div className="filters-top-row">
-          <SearchBar value={searchDraft} onChange={handleSearchChange} />
+          <SearchBar
+            value={filters.q}
+            onChange={(nextValue) => updateFilter('q', nextValue)}
+          />
           <MonthSelect
             value={filters.month}
             onChange={(value) => updateFilter('month', value)}

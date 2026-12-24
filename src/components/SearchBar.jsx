@@ -1,10 +1,39 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function SearchBar({ value, onChange, id = 'places-search', label = 'Search places' }) {
+  const inputRef = useRef(null);
   const isComposingRef = useRef(false);
+  // Track query values we emitted to the URL so React Router round-trips never overwrite
+  // the live DOM input value and reset cursor position or Bangla IME composition.
+  const pendingValuesRef = useRef(new Set());
+
+  useEffect(() => {
+    if (pendingValuesRef.current.has(value)) {
+      pendingValuesRef.current.delete(value);
+      return;
+    }
+    if (inputRef.current && inputRef.current.value !== value) {
+      inputRef.current.value = value;
+    }
+  }, [value]);
+
+  function emitChange(nextValue) {
+    pendingValuesRef.current.add(nextValue);
+    onChange(nextValue);
+  }
 
   function handleChange(event) {
-    onChange(event.target.value, { isComposing: isComposingRef.current });
+    if (!isComposingRef.current) {
+      emitChange(event.target.value);
+    }
+  }
+
+  function handleClear() {
+    if (inputRef.current) {
+      inputRef.current.value = '';
+      inputRef.current.focus();
+    }
+    emitChange('');
   }
 
   return (
@@ -14,25 +43,26 @@ export function SearchBar({ value, onChange, id = 'places-search', label = 'Sear
       </label>
       <div className="search-input-wrap">
         <input
+          ref={inputRef}
           id={id}
           type="search"
           className="search-input"
-          value={value}
+          defaultValue={value}
           onChange={handleChange}
           onCompositionStart={() => {
             isComposingRef.current = true;
           }}
           onCompositionEnd={(event) => {
             isComposingRef.current = false;
-            onChange(event.currentTarget.value, { isComposing: false });
+            emitChange(event.currentTarget.value);
           }}
           placeholder="Search by English/Bangla name, district, or division..."
         />
-        {value && (
+        {Boolean(value) && (
           <button
             type="button"
             className="search-clear-btn"
-            onClick={() => onChange('', { isComposing: false })}
+            onClick={handleClear}
             aria-label="Clear search text"
           >
             Clear
