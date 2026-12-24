@@ -19,8 +19,9 @@ export function MonthStrip({ monthNumbers = [] }) {
           >
             <span className="month-short">{month.short}</span>
             <span className="month-status" aria-hidden="true">
-              {isGood ? '✓' : '—'}
+              {isGood ? '✓ Good' : '—'}
             </span>
+            {isCurrent && <span className="month-now-tag">Now</span>}
           </div>
         );
       })}
