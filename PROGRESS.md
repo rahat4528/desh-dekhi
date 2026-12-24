@@ -1,4 +1,4 @@
-# Execution Progress — Desh Dekhi / Jabo Kothay?
+# Execution Progress — Desh Dekhi (দেশ দেখি)
 
 ## Phase 0 Audit Against Master Execution Prompt
 
