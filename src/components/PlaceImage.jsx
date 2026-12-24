@@ -1,14 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CATEGORY_COLORS } from '../data/places';
 
 export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setHasError(false);
-  }, [place.image]);
+  // Store the URL that failed so changing places resets error state without an effect
+  const [failedSrc, setFailedSrc] = useState('');
   const bgColor = CATEGORY_COLORS[place.category] ?? '#006A4E';
-  const showPhoto = Boolean(place.image) && !hasError;
+  const showPhoto = Boolean(place.image) && failedSrc !== place.image;
 
   if (showPhoto) {
     return (
@@ -17,7 +14,7 @@ export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
           src={place.image}
           alt={`${place.name} in ${place.district}, ${place.division} Division`}
           loading={variant === 'details' ? 'eager' : 'lazy'}
-          onError={() => setHasError(true)}
+          onError={() => setFailedSrc(place.image)}
         />
         {badgeText && <span className="good-now-badge">{badgeText}</span>}
         {place.imageCredit && (

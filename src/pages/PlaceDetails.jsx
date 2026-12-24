@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CATEGORY_COLORS, PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -17,18 +17,15 @@ export default function PlaceDetails() {
   useDocumentTitle(place ? place.name : 'Page Not Found');
 
   const { isWishlisted, isVisited, toggleWishlist, toggleVisited } = useSavedPlaces();
-  const [shareStatus, setShareStatus] = useState('');
-  const [imageError, setImageError] = useState(false);
-
-  useEffect(() => {
-    setShareStatus('');
-    setImageError(false);
-  }, [id]);
+  const [shareState, setShareState] = useState({ id: '', message: '' });
+  const [failedImageId, setFailedImageId] = useState('');
 
   if (!place) {
     return <NotFound />;
   }
 
+  const shareStatus = shareState.id === place.id ? shareState.message : '';
+  const imageError = failedImageId === place.id;
   const inSeason = isInSeason(place, getCurrentMonthNumber());
   const wishlisted = isWishlisted(place.id);
   const visited = isVisited(place.id);
@@ -53,7 +50,7 @@ export default function PlaceDetails() {
           text: place.shortDescription,
           url: shareUrl,
         });
-        setShareStatus('Shared');
+        setShareState({ id: place.id, message: 'Shared' });
         return;
       } catch (error) {
         if (error && error.name === 'AbortError') {
@@ -65,14 +62,14 @@ export default function PlaceDetails() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
         await navigator.clipboard.writeText(shareUrl);
-        setShareStatus('Link copied');
+        setShareState({ id: place.id, message: 'Link copied' });
         return;
       } catch {
         /* Fall through to text fallback below */
       }
     }
 
-    setShareStatus(`Copy this link: ${shareUrl}`);
+    setShareState({ id: place.id, message: `Copy this link: ${shareUrl}` });
   }
 
   return (
@@ -136,8 +133,8 @@ export default function PlaceDetails() {
             <img
               src={place.image}
               alt={`${place.name} in ${place.district}`}
-              loading="lazy"
-              onError={() => setImageError(true)}
+              loading="eager"
+              onError={() => setFailedImageId(place.id)}
             />
             {place.imageCredit && (
               <figcaption className="place-image-credit">{place.imageCredit}</figcaption>

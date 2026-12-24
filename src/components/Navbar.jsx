@@ -4,18 +4,15 @@ import { useTheme } from '../hooks/useTheme';
 import { useSavedPlaces } from '../hooks/useSavedPlaces';
 
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [openPath, setOpenPath] = useState(null);
   const { theme, toggleTheme } = useTheme();
   const { wishlistIds, visitedIds } = useSavedPlaces();
-  const { pathname } = useLocation();
   const menuButtonRef = useRef(null);
 
+  // Derive open state from the current pathname so route changes close the drawer without an effect
+  const menuOpen = openPath === pathname;
   const savedCount = new Set([...wishlistIds, ...visitedIds]).size;
-
-  // Close mobile drawer whenever route changes
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   // Close mobile menu on Escape and return focus to the menu button
   useEffect(() => {
@@ -23,7 +20,7 @@ export function Navbar() {
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        setMenuOpen(false);
+        setOpenPath(null);
         menuButtonRef.current?.focus();
       }
     }
@@ -65,7 +62,7 @@ export function Navbar() {
             className="menu-toggle"
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => setOpenPath((prev) => (prev === pathname ? null : pathname))}
           >
             <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
             <span>Menu</span>
@@ -79,22 +76,22 @@ export function Navbar() {
         >
           <ul className="nav-list">
             <li>
-              <NavLink to="/" end className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              <NavLink to="/" end className={navLinkClass} onClick={() => setOpenPath(null)}>
                 Home
               </NavLink>
             </li>
             <li>
-              <NavLink to="/places" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              <NavLink to="/places" className={navLinkClass} onClick={() => setOpenPath(null)}>
                 All Places
               </NavLink>
             </li>
             <li>
-              <NavLink to="/my-places" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              <NavLink to="/my-places" className={navLinkClass} onClick={() => setOpenPath(null)}>
                 My Places{savedCount > 0 ? ` (${savedCount})` : ''}
               </NavLink>
             </li>
             <li>
-              <NavLink to="/about" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              <NavLink to="/about" className={navLinkClass} onClick={() => setOpenPath(null)}>
                 About
               </NavLink>
             </li>

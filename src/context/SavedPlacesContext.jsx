@@ -5,6 +5,7 @@ const WISHLIST_KEY = 'jk_wishlist';
 const VISITED_KEY = 'jk_visited';
 const VALID_PLACE_IDS = new Set(PLACES.map((place) => place.id));
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const SavedPlacesContext = createContext(null);
 
 /**

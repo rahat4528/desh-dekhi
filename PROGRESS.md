@@ -35,7 +35,7 @@
 ## Phase Checklist
 
 - [x] **Phase 0:** Inspect folder, audit against Master Execution Prompt, write `PROGRESS.md`
-- [ ] **Phase 1:** Setup: `engines`, `.nvmrc`, ESLint (`lint` script), RTL + `jsdom`, `ErrorBoundary`, `vercel.json` headers, `.github/workflows/ci.yml`, `public/images/`
+- [x] **Phase 1:** Setup: `engines`, `.nvmrc`, ESLint (`lint` script), RTL + `jsdom`, `ErrorBoundary`, `vercel.json` headers, `.github/workflows/ci.yml`, `public/images/`
 - [ ] **Phase 2:** Data and data tests (`keywords`, `aliases`, `bestMonths`, `FACTS.md`)
 - [ ] **Phase 3:** Core pages, search (`F1`–`F5`), URL state (`now`, case-insensitive, keep sort on clear), details (`related.js` with reason labels), 404
 - [ ] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
