@@ -40,7 +40,7 @@
 - [x] **Phase 3:** Core pages, search (`F1`–`F5`), URL state (`now`, case-insensitive, keep sort on clear), details (`related.js` with reason labels), 404
 - [x] **Phase 4:** Season preview on Home, `SaveButtons` on cards & details, `ShareButton`, `SurpriseButton`, `DivisionCard`, `SortSelect`, `ThemeToggle` (`jk_theme`)
 - [x] **Phase 5:** Design polish, responsive fixes, mobile menu wide-resize close
-- [ ] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
+- [x] **Phase 6:** Accessibility (focus management on pathname change, contrast fixes, `lang="bn"`, touch targets >= 44px)
 - [ ] **Phase 7:** Complete automated tests (`src/tests/` data, logic, and React Testing Library component tests)
 - [ ] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
 - [ ] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)

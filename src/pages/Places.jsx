@@ -123,7 +123,7 @@ export default function Places() {
       </div>
 
       {filteredPlaces.length > 0 ? (
-        <PlaceGrid places={filteredPlaces} />
+        <PlaceGrid places={filteredPlaces} headingLevel="h2" />
       ) : (
         <EmptyState onAction={clearFilters} />
       )}

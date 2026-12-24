@@ -3,8 +3,9 @@ import { PlaceImage } from './PlaceImage';
 import { SaveButtons } from './SaveButtons';
 import { getCurrentMonthNumber, isInSeason } from '../utils/season';
 
-export function PlaceCard({ place, reason = '' }) {
+export function PlaceCard({ place, reason = '', headingLevel = 'h3' }) {
   const inSeason = isInSeason(place, getCurrentMonthNumber());
+  const Heading = headingLevel === 'h2' ? 'h2' : 'h3';
 
   return (
     <article className="place-card">
@@ -17,7 +18,7 @@ export function PlaceCard({ place, reason = '' }) {
         />
         <div className="place-card-body">
           {reason && <p className="place-card-reason">{reason}</p>}
-          <h3 className="place-card-title">{place.name}</h3>
+          <Heading className="place-card-title">{place.name}</Heading>
           <p className="place-card-bn" lang="bn">
             {place.nameBn}
           </p>

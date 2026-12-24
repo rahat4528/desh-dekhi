@@ -93,7 +93,7 @@ export default function MyPlaces() {
         className="tab-panel"
       >
         {showingPlaces.length > 0 ? (
-          <PlaceGrid places={showingPlaces} />
+          <PlaceGrid places={showingPlaces} headingLevel="h2" />
         ) : (
           <div className="empty-state">
             <h2>
