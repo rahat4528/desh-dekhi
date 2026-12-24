@@ -45,5 +45,5 @@
 - [x] **Phase 8:** Bug hunt (all Section 11 traps + stress testing)
 - [x] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
 - [x] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
-- [ ] **Phase 11:** Documentation (`README.md`, `LICENSE`, `FACTS.md`, `INTERVIEW_NOTES.md`, real screenshots)
+- [x] **Phase 11:** Documentation (`README.md`, `LICENSE`, `FACTS.md`, `INTERVIEW_NOTES.md`, real screenshots)
 - [ ] **Phase 12:** Clean install verification (`delete node_modules and dist` -> `npm ci`, `npm run lint`, `npm test`, `npm run build`)
