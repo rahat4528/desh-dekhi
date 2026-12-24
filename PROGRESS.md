@@ -46,4 +46,29 @@
 - [x] **Phase 9:** Browser QA (`npm run build` + `npm run preview`, routes, widths, keyboard, zero console errors)
 - [x] **Phase 10:** Performance, Lighthouse, `npm audit`, security headers, `1200x630` OG PNG preview
 - [x] **Phase 11:** Documentation (`README.md`, `LICENSE`, `FACTS.md`, `INTERVIEW_NOTES.md`, real screenshots)
-- [ ] **Phase 12:** Clean install verification (`delete node_modules and dist` -> `npm ci`, `npm run lint`, `npm test`, `npm run build`)
+- [x] **Phase 12:** Clean install verification (`delete node_modules and dist` -> `npm ci`, `npm run lint`, `npm test`, `npm run build`)
+
+---
+
+## Bugs Fixed Log (Phase 1–12)
+
+1. **ESLint `react-hooks/set-state-in-effect` & `react-hooks/refs` errors (`Navbar.jsx`, `PlaceImage.jsx`, `PlaceDetails.jsx`):**
+   - *Cause:* Synchronous `setState` inside `useEffect` on route/prop changes.
+   - *Fix:* Derived state directly from `pathname`, `failedSrc`, and `place.id` without effects.
+2. **Bangla division search & curly apostrophes returning 0 places (`src/utils/filterPlaces.js`, `src/data/places.js`):**
+   - *Cause:* `filterPlaces` only checked English `place.division` and did not strip spaces/hyphens/dots/curly apostrophes or include division aliases & keywords.
+   - *Fix:* Added `keywords` on places, `aliases` on `DIVISIONS`, Bangla division lookup, and punctuation-stripping NFC `normalizeText()`.
+3. **Middle-of-word cursor jumping when typing in search (`src/components/SearchBar.jsx`, `src/pages/Places.jsx`):**
+   - *Cause:* Binding `<input value>` to URL `searchParams` overwrote cursor selection during intermediate React Router renders.
+   - *Fix:* Let `<input>` stay DOM-owned via `defaultValue` + `pendingValuesRef` so external URL updates sync without disrupting live typing or Bangla IME.
+4. **Vitest 3 `npm audit` vulnerabilities & RTL peer conflict (`package.json`, `package-lock.json`):**
+   - *Cause:* `vitest@3.2.7` depended on older `@vitest/mocker` and `tinypool` with 3 advisories.
+   - *Fix:* Upgraded `vitest` to `5.1.2`, resolving both `@testing-library/jest-dom@8` peer dependency and bringing `npm audit` to `0 vulnerabilities`.
+5. **Nested save buttons / duplicate card title for screen readers (`PlaceCard.jsx`, `PlaceImage.jsx`):**
+   - *Cause:* Keeping save buttons separate from `<Link>` prevented nested interactive controls; marking `.place-color-header-title` `aria-hidden="true"` avoided duplicate announcements.
+6. **Low contrast on current-month border inside in-season `MonthStrip` (`MonthStrip.jsx`, `src/index.css`):**
+   - *Cause:* Red inset `box-shadow` directly against dark green fill had ~1.16:1 contrast in light mode.
+   - *Fix:* Replaced with outer `outline` + `outline-offset: 2px` and an explicit `"Now"` badge.
+7. **Sequential heading hierarchy on `Places` & `MyPlaces` (`PlaceGrid.jsx`, `PlaceCard.jsx`):**
+   - *Cause:* Cards rendered `<h3>` directly under `<h1>` when no section `<h2>` was present.
+   - *Fix:* Added `headingLevel` prop (`"h2"` on `Places` & `MyPlaces`, `"h3"` under `<h2>` sections on `Home` & `PlaceDetails`).
