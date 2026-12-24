@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, DIVISIONS, PLACES } from '../data/places';
-import { filterPlaces, getRelatedPlaces, parsePlaceFilters } from './filterPlaces';
-import { getInSeasonPlaces, isInSeason, pickSurprisePlace } from './season';
+import { filterPlaces, getRelatedPlaces, parsePlaceFilters } from '../utils/filterPlaces';
+import { getInSeasonPlaces, isInSeason, pickSurprisePlace } from '../utils/season';
 
 describe('places dataset integrity', () => {
   it('contains exactly 24 places with unique ids', () => {

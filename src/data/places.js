@@ -1,12 +1,12 @@
 export const DIVISIONS = [
-  { name: 'Dhaka', nameBn: 'ঢাকা' },
-  { name: 'Chattogram', nameBn: 'চট্টগ্রাম' },
-  { name: 'Khulna', nameBn: 'খুলনা' },
-  { name: 'Rajshahi', nameBn: 'রাজশাহী' },
-  { name: 'Barishal', nameBn: 'বরিশাল' },
-  { name: 'Sylhet', nameBn: 'সিলেট' },
-  { name: 'Rangpur', nameBn: 'রংপুর' },
-  { name: 'Mymensingh', nameBn: 'ময়মনসিংহ' },
+  { name: 'Dhaka', nameBn: 'ঢাকা', aliases: [] },
+  { name: 'Chattogram', nameBn: 'চট্টগ্রাম', aliases: ['Chittagong'] },
+  { name: 'Khulna', nameBn: 'খুলনা', aliases: [] },
+  { name: 'Rajshahi', nameBn: 'রাজশাহী', aliases: [] },
+  { name: 'Barishal', nameBn: 'বরিশাল', aliases: ['Barisal'] },
+  { name: 'Sylhet', nameBn: 'সিলেট', aliases: [] },
+  { name: 'Rangpur', nameBn: 'রংপুর', aliases: [] },
+  { name: 'Mymensingh', nameBn: 'ময়মনসিংহ', aliases: [] },
 ];
 
 export const CATEGORIES = [
@@ -30,7 +30,7 @@ export const CATEGORY_COLORS = {
 };
 
 const WINTER_SEASON = 'Winter, November to February';
-const WINTER_MONTHS_TEXT = 'November, December, January, February';
+const WINTER_MONTHS_TEXT = 'November to February';
 const WINTER_MONTHS = [11, 12, 1, 2];
 
 export const PLACES = [
@@ -56,8 +56,9 @@ export const PLACES = [
       'Symmetrical gardens and historic southern gateway',
     ],
     howToReach:
-      'Located in Lalbagh, Old Dhaka. Accessible by city bus, rickshaw, or rideshare from central Dhaka hubs.',
+      'Located in Old Dhaka; accessible by city bus, rickshaw, or rideshare from central Dhaka.',
     featured: true,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -83,8 +84,9 @@ export const PLACES = [
       'Restored reception rooms and ballroom interiors',
     ],
     howToReach:
-      'Situated in Islampur/Kumartoli near Sadarghat in Old Dhaka; reachable by rickshaw or local transport from Gulistan.',
+      'Situated near Sadarghat in Old Dhaka; reachable by city bus, rickshaw, or local road transport from Dhaka.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -110,8 +112,9 @@ export const PLACES = [
       'Nearby Sultanate-era Goaldi Mosque',
     ],
     howToReach:
-      'Accessible by road along the Dhaka–Chattogram highway toward Mograpara in Narayanganj, followed by a short local rickshaw or auto-rickshaw ride.',
+      'Accessible by road and highway bus from Dhaka toward Mograpara in Narayanganj, followed by local rickshaw or auto-rickshaw.',
     featured: false,
+    keywords: ['Panam'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -139,8 +142,9 @@ export const PLACES = [
       'Coastal hills meeting the sea along the southern route',
     ],
     howToReach:
-      "Reachable from Dhaka or Chattogram by long-distance coach, train to Cox's Bazar railway station, or domestic flight to Cox's Bazar Airport.",
+      "Reachable from Dhaka or Chattogram by long-distance bus, train, or domestic flight to Cox's Bazar.",
     featured: true,
+    keywords: ['Coxsbazar'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -166,8 +170,9 @@ export const PLACES = [
       'Calm winter sea crossings and clear night skies',
     ],
     howToReach:
-      "Tourist ships typically depart from authorized mainland terminals such as Cox's Bazar or Teknaf during the open season; check current departure points and permits beforehand.",
+      "Tourist ships depart from authorized mainland terminals near Cox's Bazar during the open season.",
     featured: false,
+    keywords: ['St Martin', 'Narikel Jinjira'],
     travelNote:
       'The government limits tourist access to a set season and requires a travel pass. For 2026-27 the window is 1 November 2026 to 15 March 2027. Rules can change, so check before planning.',
     image: '',
@@ -184,8 +189,8 @@ export const PLACES = [
       'A high hill ridge in the Chittagong Hill Tracts famous for drifting morning clouds and panoramic ridge views.',
     fullDescription:
       'Sajek Valley sits high along the Ruilui and Konglak ridges in Baghaichhari upazila of Rangamati, close to the Mizoram border. Perched well above the surrounding green valleys, the settlement is known for dramatic layers of mist and low clouds that drift below the hilltops at dawn before lifting under the morning sun. Visitors stay in timber cottages along the ridge road, hike up to Konglak Para for sweeping views of forested peaks, and experience quiet evenings under open mountain skies. From October through February, the post-monsoon greenery remains fresh while cooler mornings create reliable cloud formations and safer, drier mountain road conditions compared to heavy monsoon rains. Clear crisp air in late autumn and winter makes both sunrise and sunset views memorable.',
-    bestSeason: 'Autumn to Winter, October to February',
-    bestMonths: 'October, November, December, January, February',
+    bestSeason: 'October to February',
+    bestMonths: 'October to February',
     monthNumbers: [10, 11, 12, 1, 2],
     highlights: [
       'Sea of morning clouds seen from Ruilui Para',
@@ -194,8 +199,9 @@ export const PLACES = [
       'Starry night skies and cool highland evenings',
     ],
     howToReach:
-      'Most travelers reach Dighinala or Khagrachhari town by bus from Dhaka or Chattogram, then continue up the hill road by four-wheel-drive jeep (chander gari) in scheduled convoys.',
+      'Reach Khagrachhari town by bus from Dhaka or Chattogram, then continue up the hill road by four-wheel-drive jeep.',
     featured: true,
+    keywords: [],
     travelNote:
       'Road access is usually through Khagrachhari and can be affected by local conditions. Check before travelling.',
     image: '',
@@ -224,8 +230,9 @@ export const PLACES = [
       'Coastal grasslands and quiet beaches near Kotka',
     ],
     howToReach:
-      'Reach Khulna or Mongla by road, train, or nearby Jashore Airport, then join an authorized boat tour or day vessel into permitted forest zones.',
+      'Travel to Khulna or Mongla by bus, train, or regional flight via Jashore, then board an authorized river vessel.',
     featured: true,
+    keywords: ['Sunderban', 'Sundorbon'],
     travelNote:
       'Visits need Forest Department permission, usually arranged through a tour operator. Check current seasonal closures.',
     image: '',
@@ -252,8 +259,9 @@ export const PLACES = [
       'Bagerhat Museum featuring regional archaeological finds',
     ],
     howToReach:
-      'Located just outside Bagerhat town along the Khulna–Bagerhat highway; accessible by bus from Khulna or direct coach from Dhaka.',
+      'Accessible by road bus or local auto-rickshaw from Bagerhat town or Khulna.',
     featured: false,
+    keywords: ['Shat Gombuj'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -279,8 +287,9 @@ export const PLACES = [
       'Easy combination with Bagerhat’s other historic monuments',
     ],
     howToReach:
-      'Situated near Shat Gombuj in Bagerhat; easily reached by local auto-rickshaw from Bagerhat town or Khulna.',
+      'Located near Bagerhat town; easily reached by local auto-rickshaw or bus from Bagerhat or Khulna.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -308,8 +317,9 @@ export const PLACES = [
       'Historic Puthia Rajbari estate building on the grounds',
     ],
     howToReach:
-      'Located just off the Dhaka–Rajshahi highway in Puthia; accessible by bus from Rajshahi city or direct highway coaches.',
+      'Accessible by highway bus or local road transport from Rajshahi city or Natore.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -325,7 +335,7 @@ export const PLACES = [
       'Bangladesh’s oldest museum, housing a remarkable collection of ancient Bengal sculptures, manuscripts, and inscriptions.',
     fullDescription:
       'Established in 1910 in Rajshahi, the Varendra Research Museum is the oldest museum in Bangladesh and a major center for the study of ancient Bengal and South Asian history. Founded by Kumar Sarat Kumar Ray and scholars of the Varendra Research Society, the museum occupies a distinctive red-brick building adorned with motifs inspired by medieval Bengal art. Its galleries display an extraordinary array of black basalt Hindu and Buddhist sculptures from the Pala and Sena periods, terracotta plaques from Paharpur and Mahasthangarh, ancient coins, stone inscriptions, and rare Sanskrit and Bangla manuscripts. Now maintained by the University of Rajshahi, it attracts students, historians, and curious travelers alike. Visiting in winter makes combining the museum with outdoor walks around Rajshahi’s Padma riverbank especially comfortable.',
-    bestSeason: WINTER_SEASON,
+    bestSeason: 'November to February',
     bestMonths: WINTER_MONTHS_TEXT,
     monthNumbers: WINTER_MONTHS,
     highlights: [
@@ -335,8 +345,9 @@ export const PLACES = [
       'Rare medieval manuscripts, coins, and stone inscriptions',
     ],
     howToReach:
-      'Located in Hetemkhan in the heart of Rajshahi city; easy to reach by rickshaw or auto-rickshaw from the railway station or bus terminal.',
+      'Located in central Rajshahi city; reachable by rickshaw or auto-rickshaw from the railway station or bus terminal.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -352,9 +363,8 @@ export const PLACES = [
       'A vast wetland depression in northern Bangladesh that transforms from an inland sea in monsoon to golden fields in winter.',
     fullDescription:
       'Chalan Beel is the largest wetland system of northern Bangladesh, stretching across parts of Natore, Pabna, and Sirajganj districts. Its appearance shifts dramatically with the seasons, giving travelers two completely different ways to experience it. During the monsoon from July to September, rain and river water fill the basin into a wide expanse of open water where submerged roads, raised villages, and passing country boats create striking horizon views—especially along the Hatikumrul–Bonpara highway and Tarash areas. Later, from November to February, the water recedes to reveal fertile farmland, migratory waterbirds, and quiet rural roads that make travel easy and comfortable. Whether you come for monsoon boat rides or calm winter birdwatching and countryside drives, timing your visit matches the mood you want.',
-    bestSeason:
-      'Monsoon for water views (July to September); Winter for easy travel (November to February)',
-    bestMonths: 'July, August, September, November, December, January, February',
+    bestSeason: 'Monsoon for water views, July to September; winter for easy travel',
+    bestMonths: 'July to September, November to February',
     monthNumbers: [7, 8, 9, 11, 12, 1, 2],
     highlights: [
       'Seasonal transformation from vast wetland lake to green plains',
@@ -363,8 +373,9 @@ export const PLACES = [
       'Winter migratory birds and quiet rural villages',
     ],
     howToReach:
-      'Accessible via the Hatikumrul–Bonpara highway passing through Sirajganj and Natore, with local boats and transport available near Singra, Tarash, and Gurudaspur.',
+      'Accessible by road bus toward Natore, Pabna, or Sirajganj, with local boats and road transport at wetland towns.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -392,8 +403,9 @@ export const PLACES = [
       'Boat trips to Fatrar Char and Lebur Char',
     ],
     howToReach:
-      'Reachable from Dhaka via the Padma Bridge route by direct bus to Kuakata, or via Barishal and Patuakhali by road.',
+      'Reachable by direct bus from Dhaka or regional bus via Barishal and Patuakhali.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -410,7 +422,7 @@ export const PLACES = [
     fullDescription:
       'Every summer monsoon, the quiet network of narrow canals around Bhimruli, Atghar, and Kuriana in Jhalokathi and Pirojpur districts comes alive with the Floating Guava Market. Local orchard farmers paddle small wooden dinghies piled high with green and yellow guavas into the junction of the canals, where wholesalers and visitors gather by boat to trade directly on the water. Surrounded by lush riverside orchards, bamboo bridges, and calm shaded waterways, Bhimruli feels unique to the riverine culture of southern Bangladesh. Because guavas ripen and reach peak harvest during the rainy season, July and August are the only months when the floating market operates in full swing. Early morning visits offer the busiest boat gatherings, cool overcast skies, and tranquil canal rides through the orchards.',
     bestSeason: 'Monsoon, July to August',
-    bestMonths: 'July, August',
+    bestMonths: 'July to August',
     monthNumbers: [7, 8],
     highlights: [
       'Dozens of wooden boats loaded with fresh guavas at Bhimruli canal',
@@ -419,8 +431,9 @@ export const PLACES = [
       'Nearby Atghar and Kuriana canal settlements',
     ],
     howToReach:
-      'Travel to Barishal or Jhalokathi by bus or launch, then take local transport to Banaripara or Bhimruli and hire a small country boat.',
+      'Travel to Barishal or Jhalokathi by bus or river launch, then continue by local road transport and wooden boat.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -446,8 +459,9 @@ export const PLACES = [
       'Easy half-day excursion from Barishal city',
     ],
     howToReach:
-      'Located about twelve kilometers northwest of Barishal city in Madhabpasha; reachable by auto-rickshaw or local bus from Nathullabad.',
+      'Accessible by auto-rickshaw or local bus from Barishal city toward Madhabpasha.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -466,7 +480,7 @@ export const PLACES = [
     fullDescription:
       'Ratargul Swamp Forest in Gowainghat upazila of Sylhet is one of the very few freshwater swamp forests in the world. Fed by the Gowain River and surrounding haor wetlands, the forest transforms dramatically when monsoon rains swell the water level, submerging the lower trunks of native koroch and hijal trees. Visitors glide quietly through the shaded green canopy aboard small hand-rowed wooden boats, listening to birds, spotting monkeys in the branches, and climbing the forest watchtower for an aerial view of the emerald treetops. Outside the rainy season the forest floor dries out and loses its signature floating atmosphere, so June to September is the best time to experience Ratargul in full water—with calm morning rides offering soft light and mirror-like reflections on the water.',
     bestSeason: 'Monsoon, June to September',
-    bestMonths: 'June, July, August, September',
+    bestMonths: 'June to September',
     monthNumbers: [6, 7, 8, 9],
     highlights: [
       'Peaceful hand-rowed boat rides under submerged tree canopies',
@@ -475,8 +489,9 @@ export const PLACES = [
       'Mirror-like monsoon water reflections and rich birdlife',
     ],
     howToReach:
-      'Accessible from Sylhet city via Airport Road and Motorghat or Fatehpur by CNG auto-rickshaw or hired car, followed by a local wooden boat.',
+      'Accessible from Sylhet city by auto-rickshaw or hired car to the boat ghat, followed by a local wooden boat.',
     featured: true,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -492,7 +507,7 @@ export const PLACES = [
       'A scenic borderland valley where the clear Piyain River meets rocky riverbeds beneath the Meghalaya hills.',
     fullDescription:
       'Set at the foot of the Khasi-Jaintia hills in Gowainghat upazila, Jaflong is one of Sylhet’s classic natural landmarks where the Piyain River flows out of the mountains across smooth stone beds. Visitors walk along the rocky riverbanks, watch distant waterfalls cascading down the green hills across the border, and cross by boat to explore nearby Khasia indigenous villages and betel-leaf gardens. While heavy monsoon currents can turn the river muddy and swift, winter from November to February slows the stream into crystal-clear shallow water revealing colorful pebbles beneath the surface. Crisp air, clear mountain silhouettes, and easy riverbank walking make winter the most dependable season to visit Jaflong.',
-    bestSeason: WINTER_SEASON,
+    bestSeason: 'November to February',
     bestMonths: WINTER_MONTHS_TEXT,
     monthNumbers: WINTER_MONTHS,
     highlights: [
@@ -502,8 +517,9 @@ export const PLACES = [
       'Scenic drive past Sylhet’s rolling tea estates along the way',
     ],
     howToReach:
-      'Located along the Sylhet–Tamabil highway northeast of Sylhet city; reachable by bus, microbus, or CNG auto-rickshaw.',
+      'Reachable from Sylhet city by bus, microbus, or auto-rickshaw along the Tamabil road.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -519,8 +535,8 @@ export const PLACES = [
       'A tranquil river channel in Jaintiapur celebrated for its striking blue-green water and surrounding green hills.',
     fullDescription:
       'Lalakhal sits along the Sari River in Jaintiapur upazila of Sylhet, close to the foothills of the Jaintia range. Famous for the vivid emerald and blue-green color of its calm water—created by mineral silt carried down from upstream hills—Lalakhal feels noticeably quieter than busier tourist spots nearby. Travelers board small engine or wooden boats at Sarighat and glide upstream past bamboo groves, sandy banks, tea-estate slopes, and quiet riverside villages toward Zero Point. From October through March, river currents settle and rainwater runoff clears, allowing the water’s signature green-blue tone to shine clearly under pleasant skies. Late afternoon boat rides offer gentle golden light across the water and cool breezes drifting down from the hills.',
-    bestSeason: 'Post-monsoon to Spring, October to March',
-    bestMonths: 'October, November, December, January, February, March',
+    bestSeason: 'October to March',
+    bestMonths: 'October to March',
     monthNumbers: [10, 11, 12, 1, 2, 3],
     highlights: [
       'Distinctive emerald-blue river water along the Sari River',
@@ -529,8 +545,9 @@ export const PLACES = [
       'Quiet sandy riverbanks ideal for relaxed photography',
     ],
     howToReach:
-      'Reach Sarighat along the Sylhet–Tamabil highway by bus or car from Sylhet city, then hire a boat or continue by road to Lalakhal.',
+      'Reach Sarighat by bus or car from Sylhet city, then continue by river boat or local road transport.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -558,8 +575,9 @@ export const PLACES = [
       'Nearby Nayabad Mosque built in a harmonious brick style',
     ],
     howToReach:
-      'Located north of Dinajpur town off the Dinajpur–Thakurgaon highway; easily reached by auto-rickshaw or local bus from Dinajpur.',
+      'Accessible by local bus or auto-rickshaw from Dinajpur town.',
     featured: true,
+    keywords: ['Kantaji', 'Kantanagar'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -585,8 +603,9 @@ export const PLACES = [
       'Well-preserved early twentieth-century zamindar architecture',
     ],
     howToReach:
-      'Situated a few kilometers southeast of Rangpur city center; reachable by rickshaw or auto-rickshaw from any part of Rangpur.',
+      'Located on the edge of Rangpur city; reachable by rickshaw or auto-rickshaw from Rangpur town.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -612,8 +631,9 @@ export const PLACES = [
       'Easy combination with Dinajpur’s heritage sites',
     ],
     howToReach:
-      'Located about eight kilometers south of Dinajpur town in Tajpur; accessible by auto-rickshaw or local transport from Dinajpur.',
+      'Accessible by auto-rickshaw or local road transport from Dinajpur town.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -631,8 +651,8 @@ export const PLACES = [
       'A tranquil borderland area in Netrokona famous for white-clay hillocks, teal quarry lakes, and Garo hill culture.',
     fullDescription:
       'Tucked along the northern border of Netrokona district in Durgapur upazila, Birishiri offers a distinctive landscape of low white-clay hills, turquoise quarry pools, and quiet riverside villages inhabited by Garo and Hajong communities. Its most photographed spot is Bijoypur’s Chinamatir Pahar, where mineral-rich white and reddish clay ridges surround small deep-blue and green pools formed in old clay excavations. Nearby, visitors explore the Birishiri Tribal Cultural Academy and admire the backdrop of the Meghalaya hills rising just across the border. From October to March, roads remain dry and firm, river crossings are straightforward, and bright winter sunlight brings out the vivid teal tones of the quarry pools against the pale clay slopes.',
-    bestSeason: 'Post-monsoon to Spring, October to March',
-    bestMonths: 'October, November, December, January, February, March',
+    bestSeason: 'October to March',
+    bestMonths: 'October to March',
     monthNumbers: [10, 11, 12, 1, 2, 3],
     highlights: [
       'Chinamatir Pahar white-clay hills and bright teal pools at Bijoypur',
@@ -641,8 +661,9 @@ export const PLACES = [
       'Quiet rural trails accessible by motorcycle or auto-rickshaw',
     ],
     howToReach:
-      'Travel by bus from Dhaka or Mymensingh to Durgapur (Birishiri) in Netrokona, then cross the river and hire a local auto-rickshaw or motorcycle to Bijoypur.',
+      'Travel by bus from Dhaka or Mymensingh to Durgapur (Netrokona), then cross the river and continue by auto-rickshaw.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -658,8 +679,8 @@ export const PLACES = [
       'A crystal-clear border river flowing out of the Garo Hills past golden sandbars in Netrokona.',
     fullDescription:
       'Flowing south from the Garo Hills of Meghalaya into Durgapur upazila of Netrokona, the Someshwari River shapes the landscape and daily life around Birishiri. Unlike the wide silt-heavy delta rivers farther south, the Someshwari shrinks in the dry months into braided streams of clear shallow water winding between wide golden sandbars and pebbled banks. Wooden country boats ferry residents, bicycles, and travelers across its gentle currents beneath broad open skies and distant blue hills. Visitors often walk along the sandbars near Shibganj and Rani Khong Mission, watching sunset colors reflect across the shallow pools. Between October and March, lower water levels turn the river translucent and calm, making riverside walks and local boat crossings peaceful and scenic.',
-    bestSeason: 'Post-monsoon to Spring, October to March',
-    bestMonths: 'October, November, December, January, February, March',
+    bestSeason: 'October to March',
+    bestMonths: 'October to March',
     monthNumbers: [10, 11, 12, 1, 2, 3],
     highlights: [
       'Clear shallow river channels winding past wide sandbars',
@@ -668,8 +689,9 @@ export const PLACES = [
       'Golden sunset reflections across calm dry-season currents',
     ],
     howToReach:
-      'Reached via Durgapur (Birishiri) in Netrokona by bus from Dhaka or Mymensingh; boats and local transport operate directly along the riverbanks.',
+      'Reached via Durgapur in Netrokona by bus from Dhaka or Mymensingh, with local boats along the riverbanks.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -685,7 +707,7 @@ export const PLACES = [
       'A riverside art museum in Mymensingh dedicated to the life and paintings of Shilpacharya Zainul Abedin.',
     fullDescription:
       'Situated inside the shaded parkland along the Old Brahmaputra River in Mymensingh town, the Shilpacharya Zainul Abedin Sangrahashala celebrates the life and art of Bangladesh’s pioneering modern artist. Founded in 1975 in a historic riverside bungalow, the museum preserves original oil paintings, watercolors, charcoal sketches, and personal belongings that document rural Bengal, river life, and the artist’s powerful human studies. After viewing the calm gallery rooms, visitors often stroll through the adjoining Zainul Abedin Park beneath tall trees overlooking the Old Brahmaputra’s tranquil curves. While the indoor galleries are enjoyable throughout the year, the cooler winter months from November to February make walking the riverbank paths and combining the museum with nearby Shashi Lodge an unhurried cultural outing.',
-    bestSeason: WINTER_SEASON,
+    bestSeason: 'November to February',
     bestMonths: WINTER_MONTHS_TEXT,
     monthNumbers: WINTER_MONTHS,
     highlights: [
@@ -695,8 +717,9 @@ export const PLACES = [
       'Personal artifacts and archival photographs of the artist',
     ],
     howToReach:
-      'Located in Baganbari along the Brahmaputra riverbank in Mymensingh city; easily accessible by rickshaw from Mymensingh railway station.',
+      'Located in Mymensingh city; reachable by rickshaw from Mymensingh railway station or bus stand.',
     featured: false,
+    keywords: [],
     travelNote: '',
     image: '',
     imageCredit: '',
