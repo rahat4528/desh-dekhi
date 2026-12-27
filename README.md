@@ -1,10 +1,8 @@
 # Desh Dekhi (দেশ দেখি)
 
-![CI](https://github.com/rahat4528/desh-dekhi/actions/workflows/ci.yml/badge.svg)
-
 Find where to go in Bangladesh, and when — a season-wise travel guide to 24 destinations across all 8 divisions.
 
-> **Live Demo:** _Add your deployed Vercel URL here after deployment_
+> **Live Demo:** https://desh-dekhi.vercel.app
 
 > **Travel Note:** Best season information is general travel guidance; check local conditions before travelling.
 
