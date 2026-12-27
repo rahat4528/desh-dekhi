@@ -22,13 +22,13 @@ Find where to go in Bangladesh, and when — a season-wise travel guide to 24 de
 
 ## Key Features
 
-- **Season-wise discovery:** Preview good destinations for any month on Home, see `"Good now"` badges across cards, and check a 12-month strip on every detail page.
-- **Bilingual smart search:** Live search across English names, Bangla names (with Unicode `.normalize('NFC')`), districts, divisions, division aliases (`Chittagong`/`Barisal`), and place keywords (`Panam`, `Shat Gombuj`, `Coxsbazar`, etc.), forgiving of spaces, hyphens, dots, and straight/curly apostrophes.
+- **Season-wise discovery:** Preview recommended destinations for any month on Home (including indoor museums year-round), see `"Good now"` badges across cards, and inspect a 12-month strip on every detail page.
+- **Tokenized bilingual search:** Live search across English names, Bangla names (with Unicode `.normalize('NFC')`), districts, divisions, division aliases (`Chittagong`/`Barisal`), category, season, and place/sub-place keywords (`Panam`, `Shat Gombuj`, `Coxsbazar`, `Bhimruli`, `Pirojpur`, `Khagrachhari`, `Satkhira`, etc.), forgiving of spaces, hyphens, dots, and straight/curly apostrophes.
 - **Combined URL-synced filters:** Filter by division, category, month, and sort order (`featured`, `az`, `season`) together with shareable URLs (`/places?q=&division=&category=&month=&sort=`).
-- **Surprise me & related picks:** Open a random in-season place with one click, and view 3 related places on every detail page with clear reasons (`Same division` / `Same category`).
-- **Wishlist & Visited tracker:** Save places directly from cards or detail pages, persisted locally in `localStorage` (`jk_wishlist`, `jk_visited`) and synced across open tabs.
-- **Light & dark mode:** Follows OS `prefers-color-scheme` by default and remembers your choice (`jk_theme`) without a white flash on reload.
-- **Accessible & resilient:** Includes an `ErrorBoundary`, skip-to-content link, focus management on route transitions, keyboard-friendly controls, and custom 404 handling.
+- **Surprise me & related picks:** Open a random in-season place with one click, and view 3 season-aware related places on every detail page with clear reasons (`Same division` / `Same category`).
+- **Wishlist & Visited tracker:** Save places directly from cards or detail pages, persisted locally in `localStorage` (`dd_wishlist`, `dd_visited`, with automatic one-time migration from `jk_*`) and synced across open tabs. Marking a place as visited automatically moves it out of the wishlist.
+- **Light & dark mode:** Follows OS `prefers-color-scheme` by default and remembers your choice (`dd_theme`) without a white flash on reload.
+- **Accessible & resilient:** Includes an `ErrorBoundary`, skip-to-content link, forward-navigation focus management, keyboard-accessible tabs and menus, and custom 404 handling.
 
 ---
 
@@ -36,15 +36,15 @@ Find where to go in Bangladesh, and when — a season-wise travel guide to 24 de
 
 - **Frontend:** React 19, Vite 6, JavaScript (ES6+)
 - **Routing:** React Router DOM 7
-- **Styling:** Plain CSS3 with custom properties (`light` / `dark` color tokens)
+- **Styling:** Plain CSS3 with `light-dark()` custom properties
 - **Testing & Quality:** Vitest 5, React Testing Library, jsdom, ESLint 10
-- **CI & Hosting:** GitHub Actions (`.github/workflows/ci.yml`), Vercel (`vercel.json` rewrites + security headers)
+- **Hosting:** Vercel (`vercel.json` rewrites + security headers)
 
 ---
 
 ## How to Run, Lint, Test, and Build
 
-**Prerequisite:** Node.js `>= 20.19.0` (`.nvmrc` targets Node `24`).
+**Prerequisite:** Node.js `^22.22.2`, `^24.15.0`, or `>=26.0.0` (required by Vitest 5 / jsdom 31; `.nvmrc` pins `24.19.0`).
 
 ```bash
 # 1. Install exact lockfile dependencies
@@ -68,15 +68,16 @@ npm run build
 ## Project Structure
 
 ```text
-.github/workflows/ci.yml  CI pipeline (npm ci, lint, test, build)
-docs/screenshots/         Captured app screenshots
+docs/screenshots/         Captured desktop and mobile screenshots
 public/
   favicon.svg             SVG app icon
-  og-preview.png          1200x630 Open Graph preview image
+  og-preview.png          1200x630 Open Graph preview card
+  robots.txt              Crawler rules
   images/                 Optional local destination photos
 src/
-  components/             Navbar, Footer, Hero, SearchBar, filters, SortSelect, PlaceCard, PlaceGrid,
-                          PlaceImage, DivisionCard, MonthStrip, SaveButtons, ShareButton, SurpriseButton,
+  components/             Navbar, Footer, Hero, SearchBar, FilterChipGroup, DivisionFilter,
+                          CategoryFilter, MonthSelect, SortSelect, PlaceCard, PlaceGrid, PlaceImage,
+                          DivisionCard, MonthStrip, SaveButtons, ShareButton, SurpriseButton,
                           ThemeToggle, EmptyState, ScrollToTop, ErrorBoundary
   pages/                  Home, Places, PlaceDetails, MyPlaces, About, NotFound
   context/                SavedPlacesContext.jsx (wishlist & visited state synced to localStorage)
@@ -84,24 +85,23 @@ src/
   utils/                  filterPlaces.js, season.js, related.js
   tests/                  placesData.test.js, filterPlaces.test.js, components.test.jsx, setup.js
   data/                   places.js (24 places, DIVISIONS with aliases, CATEGORIES, CATEGORY_COLORS)
-  App.jsx                 Route definitions and shared layout shell
+  App.jsx                 Route definitions with React.lazy code splitting
   main.jsx                React root entry point
   index.css               Design tokens, layout, components, and accessibility styles
+FACTS.md                  Source verification log for destination facts
 ```
 
 ---
 
 ## How Filtering Works
 
-All filter state (`q`, `division`, `category`, `month`, and `sort`) lives in the URL query string via `useSearchParams()`. On every render, `Places.jsx` parses and validates the query parameters case-insensitively with `parsePlaceFilters()` (falling back to safe defaults on invalid values), then computes the matching list during render using `filterPlaces()`—combining search, division, category, and month with AND logic without duplicating derived arrays into `useEffect`.
+All filter state (`q`, `division`, `category`, `month`, and `sort`) lives in the URL query string via `useSearchParams()`. On every render, `Places.jsx` parses and validates the query parameters case-insensitively with `parsePlaceFilters()` (supporting division aliases and Bangla division names, and falling back to safe defaults on invalid values), then computes the matching list during render using `filterPlaces()`—matching every query token across fields without duplicating derived arrays into `useEffect`.
 
 ---
 
-## Image Credits
+## Images & Licensing
 
-By default, destination cards and detail headers use category-colored banners with zero external image requests. If you add local photos inside `public/images/` and populate `image` and `imageCredit` in `src/data/places.js`, list photo attributions here:
-
-- _Add photo credits here when you add local images (photos are not covered by the MIT code license)._
+Destination cards currently use category-colored banners by default with no external image URLs. If local photographs are added under `public/images/`, their attributions belong in `imageCredit` in `src/data/places.js` and in this README; those photographs retain their respective creators' licenses and are not covered by the MIT code license in `LICENSE`.
 
 ---
 
@@ -113,9 +113,15 @@ By default, destination cards and detail headers use category-colored banners wi
 
 ---
 
-## What I Learned _(Draft — rewrite in your own words)_
+## What I Learned
 
-- Keeping URL query parameters as the single source of truth makes search and filter links shareable, while letting the DOM input manage live cursor/IME state prevents cursor jumping when typing in the middle of a word.
-- Computing filtered and sorted results directly during render eliminates state synchronization bugs and unnecessary effects.
-- Supporting Bangla search alongside English aliases (`Chittagong`/`Barisal`) and straight/curly apostrophes (`'`/`’`) requires careful Unicode NFC normalization and consistent stripping without building dynamic `RegExp`s from user input.
-- Guarding `localStorage` reads with `try/catch`, type checks, and valid-ID filtering keeps the app stable even when storage is corrupted or blocked.
+- Keeping URL query parameters as the single source of truth makes search and filter links shareable, while letting the DOM input manage live cursor and Bangla IME state prevents cursor jumping when typing mid-word.
+- Tokenized word-prefix matching across fields solves real user queries like `"cox bazar"` and `"dhaka fort"` without false substring hits such as `"sea"` matching `"Research"`.
+- Skipping scroll resets on browser `POP` navigation preserves list position when stepping back from a detail page.
+- Guarding `localStorage` reads with `try/catch`, type checks, valid-ID filtering, and legacy key migration keeps saved lists safe across updates and restricted browsers.
+
+---
+
+## Author
+
+**Mahamudol Hasan Rahat** — [GitHub Repository](https://github.com/rahat4528/desh-dekhi) · [Live Site](https://desh-dekhi.vercel.app)

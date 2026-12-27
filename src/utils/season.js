@@ -31,7 +31,6 @@ export function getMonthName(monthNumber) {
 
 /**
  * Checks whether a place is in season for the given 1-indexed month number.
- * Taking monthNumber as a parameter keeps the logic pure and easy to test.
  */
 export function isInSeason(place, monthNumber = getCurrentMonthNumber()) {
   if (!place || !Array.isArray(place.monthNumbers)) {
@@ -41,22 +40,29 @@ export function isInSeason(place, monthNumber = getCurrentMonthNumber()) {
 }
 
 /**
- * Returns up to `limit` places currently in season, prioritizing featured places first.
+ * Returns up to `limit` places currently in season, prioritizing featured places first
+ * and breaking ties alphabetically for deterministic ordering.
  */
 export function getInSeasonPlaces(places, monthNumber = getCurrentMonthNumber(), limit = 6) {
   return places
     .filter((place) => isInSeason(place, monthNumber))
-    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .sort((a, b) => {
+      const featuredDiff = Number(b.featured) - Number(a.featured);
+      if (featuredDiff !== 0) return featuredDiff;
+      return a.name.localeCompare(b.name);
+    })
     .slice(0, limit);
 }
 
 /**
  * Picks a random in-season place (or falls back to any place if none are in season).
+ * Clamps the computed index so a custom RNG returning 1 never yields undefined.
  */
 export function pickSurprisePlace(places, monthNumber = getCurrentMonthNumber(), randomFn = Math.random) {
   if (!places || places.length === 0) return null;
   const inSeason = places.filter((place) => isInSeason(place, monthNumber));
   const pool = inSeason.length > 0 ? inSeason : places;
-  const index = Math.floor(randomFn() * pool.length);
-  return pool[index];
+  const rawIndex = Math.floor(randomFn() * pool.length);
+  const clampedIndex = Math.max(0, Math.min(rawIndex, pool.length - 1));
+  return pool[clampedIndex];
 }

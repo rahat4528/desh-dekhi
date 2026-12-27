@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { CATEGORY_COLORS } from '../data/places';
 
+const CATEGORY_SYMBOLS = {
+  Heritage: '🏛',
+  Religious: '🕌',
+  Museum: '🏺',
+  Beach: '🌊',
+  Hills: '⛰',
+  Nature: '🌿',
+  Water: '⛵',
+};
+
 export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
   // Store the URL that failed so changing places resets error state without an effect
   const [failedSrc, setFailedSrc] = useState('');
@@ -33,14 +43,10 @@ export function PlaceImage({ place, variant = 'card', badgeText = '' }) {
         <span className="category-pill">{place.category}</span>
         {badgeText && <span className="good-now-badge">{badgeText}</span>}
       </div>
-      {variant === 'card' && (
-        <div className="place-color-header-title" aria-hidden="true">
-          <span className="header-place-name">{place.name}</span>
-          <span className="header-place-bn">
-            {place.nameBn}
-          </span>
-        </div>
-      )}
+      <div className="place-color-header-emblem" aria-hidden="true">
+        <span className="emblem-symbol">{CATEGORY_SYMBOLS[place.category] ?? '📍'}</span>
+        <span className="emblem-division">{place.division}</span>
+      </div>
     </div>
   );
 }

@@ -1,20 +1,22 @@
 import { CATEGORIES, DIVISIONS } from '../data/places';
 import { getCurrentMonthNumber, isInSeason } from './season';
 
-const DIVISION_LOOKUP = new Map(
-  DIVISIONS.map((d) => [d.name.toLowerCase(), d.name])
-);
+const DIVISION_LOOKUP = new Map();
+for (const division of DIVISIONS) {
+  DIVISION_LOOKUP.set(division.name.toLowerCase(), division.name);
+  DIVISION_LOOKUP.set(division.nameBn.normalize('NFC'), division.name);
+  for (const alias of division.aliases ?? []) {
+    DIVISION_LOOKUP.set(alias.toLowerCase(), division.name);
+  }
+}
+
 const DIVISION_META_BY_NAME = new Map(DIVISIONS.map((d) => [d.name, d]));
-const CATEGORY_LOOKUP = new Map(
-  CATEGORIES.map((c) => [c.toLowerCase(), c])
-);
+const CATEGORY_LOOKUP = new Map(CATEGORIES.map((c) => [c.toLowerCase(), c]));
 const VALID_SORTS = new Set(['featured', 'az', 'season']);
+const STRICT_MONTH_RE = /^(now|[1-9]|1[0-2])$/i;
 
 /**
- * Normalizes query and destination text for bilingual search:
- * - NFC normalization ensures Bangla composed/decomposed characters match consistently
- * - Lowercasing + stripping spaces, hyphens, dots, and straight/curly apostrophes lets
- *   "Cox's", "Cox’s", and "coxsbazar" match smoothly without building RegExps from user input.
+ * Strips apostrophes and dots within a token after NFC normalization and lowercasing.
  */
 export function normalizeText(value) {
   return String(value ?? '')
@@ -23,28 +25,57 @@ export function normalizeText(value) {
     .replace(/[\s\-.'’]/g, '');
 }
 
+function normalizeToken(value) {
+  return String(value ?? '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[.'’]/g, '');
+}
+
+function tokenizeQuery(query) {
+  return String(query ?? '')
+    .normalize('NFC')
+    .trim()
+    .split(/[\s\-/]+/)
+    .map(normalizeToken)
+    .filter(Boolean);
+}
+
+function fieldMatchesToken(fieldValue, token) {
+  const normalizedRaw = String(fieldValue ?? '').normalize('NFC').toLowerCase();
+  if (!normalizedRaw) return false;
+
+  // Match word prefixes so "sea" matches "Sea Beach" without matching "Research",
+  // while collapsed prefixes let "coxsbazar" match "Cox's Bazar".
+  const words = normalizedRaw
+    .split(/[\s\-/,()]+/)
+    .map(normalizeToken)
+    .filter(Boolean);
+
+  if (words.some((word) => word.startsWith(token))) {
+    return true;
+  }
+
+  return normalizeText(normalizedRaw).startsWith(token);
+}
+
 /**
  * Parses URLSearchParams case-insensitively into validated filter values.
- * Invalid URL values fall back safely to defaults so shared or hand-edited URLs never break.
+ * Accepts canonical division names, aliases ("chittagong", "barisal"), and Bangla names.
  */
 export function parsePlaceFilters(searchParams) {
   const rawQ = searchParams.get('q') ?? '';
-  const rawDivision = (searchParams.get('division') ?? '').trim().toLowerCase();
+  const rawDivision = (searchParams.get('division') ?? '').trim().normalize('NFC').toLowerCase();
   const rawCategory = (searchParams.get('category') ?? '').trim().toLowerCase();
-  const rawMonth = (searchParams.get('month') ?? '').trim().toLowerCase();
+  const rawMonth = (searchParams.get('month') ?? '').trim();
   const rawSort = (searchParams.get('sort') ?? '').trim().toLowerCase();
 
   const division = DIVISION_LOOKUP.get(rawDivision) ?? '';
   const category = CATEGORY_LOOKUP.get(rawCategory) ?? '';
 
   let month = '';
-  if (rawMonth === 'now') {
-    month = 'now';
-  } else if (rawMonth !== '') {
-    const parsed = Number(rawMonth);
-    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 12) {
-      month = String(parsed);
-    }
+  if (STRICT_MONTH_RE.test(rawMonth)) {
+    month = rawMonth.toLowerCase() === 'now' ? 'now' : String(Number(rawMonth));
   }
 
   const sort = VALID_SORTS.has(rawSort) ? rawSort : 'featured';
@@ -59,15 +90,15 @@ export function parsePlaceFilters(searchParams) {
 }
 
 /**
- * Filters and sorts places using AND logic across query, division, category, and month.
- * Accepting currentMonth keeps season sorting and "now" filtering deterministic in tests.
+ * Filters and sorts places using AND logic across tokenised query, division, category, and month.
+ * When sort === 'season', sorts by the selected month if chosen, otherwise by currentMonth.
  */
 export function filterPlaces(
   places,
   { q = '', division = '', category = '', month = '', sort = 'featured' } = {},
   currentMonth = getCurrentMonthNumber()
 ) {
-  const normalizedQuery = normalizeText(q);
+  const tokens = tokenizeQuery(q);
 
   const monthNumber =
     month === 'now'
@@ -86,7 +117,7 @@ export function filterPlaces(
     if (monthNumber !== null && !isInSeason(place, monthNumber)) {
       return false;
     }
-    if (normalizedQuery) {
+    if (tokens.length > 0) {
       const divisionMeta = DIVISION_META_BY_NAME.get(place.division);
       const searchableFields = [
         place.name,
@@ -95,13 +126,15 @@ export function filterPlaces(
         place.division,
         divisionMeta?.nameBn ?? '',
         ...(divisionMeta?.aliases ?? []),
+        place.category,
+        place.bestSeason,
         ...(place.keywords ?? []),
       ];
 
-      const matches = searchableFields.some((field) =>
-        normalizeText(field).includes(normalizedQuery)
+      const allTokensMatch = tokens.every((token) =>
+        searchableFields.some((field) => fieldMatchesToken(field, token))
       );
-      if (!matches) {
+      if (!allTokensMatch) {
         return false;
       }
     }
@@ -109,18 +142,18 @@ export function filterPlaces(
   });
 
   const sorted = [...filtered];
+  const sortSeasonMonth = monthNumber ?? currentMonth;
 
   if (sort === 'az') {
     sorted.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sort === 'season') {
     sorted.sort((a, b) => {
-      const aInSeason = isInSeason(a, currentMonth) ? 1 : 0;
-      const bInSeason = isInSeason(b, currentMonth) ? 1 : 0;
+      const aInSeason = isInSeason(a, sortSeasonMonth) ? 1 : 0;
+      const bInSeason = isInSeason(b, sortSeasonMonth) ? 1 : 0;
       if (bInSeason !== aInSeason) return bInSeason - aInSeason;
       return a.name.localeCompare(b.name);
     });
   } else {
-    // Default "featured" sort: featured places first, then alphabetically A to Z
     sorted.sort((a, b) => {
       const featuredDiff = Number(b.featured) - Number(a.featured);
       if (featuredDiff !== 0) return featuredDiff;

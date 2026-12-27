@@ -5,9 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      /* Apply saved theme preference before first paint to prevent color flash */
+      /* Apply saved theme preference before first paint to prevent color flash (with jk_theme migration) */
       try {
-        var savedTheme = localStorage.getItem('jk_theme');
+        var savedTheme = localStorage.getItem('dd_theme');
+        if (!savedTheme) {
+          var legacyTheme = localStorage.getItem('jk_theme');
+          if (legacyTheme === 'light' || legacyTheme === 'dark') {
+            localStorage.setItem('dd_theme', legacyTheme);
+            localStorage.removeItem('jk_theme');
+            savedTheme = legacyTheme;
+          }
+        }
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedTheme;
           document.documentElement.dataset.theme = savedTheme;
@@ -27,9 +35,18 @@
       content="Explore 24 destinations across Bangladesh's 8 divisions, filter by season, and keep your own wishlist and visited list."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://desh-dekhi.vercel.app/" />
     <meta property="og:image" content="https://desh-dekhi.vercel.app/og-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Desh Dekhi (দেশ দেখি) — Season-Wise Travel Guide to Bangladesh" />
+    <meta
+      name="twitter:description"
+      content="Explore 24 destinations across Bangladesh's 8 divisions, filter by season, and keep your own wishlist and visited list."
+    />
+    <meta name="twitter:image" content="https://desh-dekhi.vercel.app/og-preview.png" />
+    <link rel="canonical" href="https://desh-dekhi.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

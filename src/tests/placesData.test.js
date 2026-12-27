@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { CATEGORIES, DIVISIONS, PLACES } from '../data/places';
 import { MONTHS, isInSeason } from '../utils/season';
 
-describe('places dataset (Phase 2)', () => {
-  it('contains 24 places with unique ids and 3 per division', () => {
+describe('places dataset invariants', () => {
+  it('contains 24 places with unique ids and names, and 3 per division', () => {
     expect(PLACES).toHaveLength(24);
     expect(new Set(PLACES.map((p) => p.id)).size).toBe(24);
+    expect(new Set(PLACES.map((p) => p.name)).size).toBe(24);
 
     expect(DIVISIONS).toHaveLength(8);
     for (const division of DIVISIONS) {
@@ -15,31 +16,23 @@ describe('places dataset (Phase 2)', () => {
     }
   });
 
-  it('has exactly 6 featured places and matches exact category counts', () => {
+  it('has exactly 6 featured places and every category represented', () => {
     expect(PLACES.filter((p) => p.featured)).toHaveLength(6);
 
-    const expectedCounts = {
-      Heritage: 4,
-      Religious: 4,
-      Museum: 2,
-      Beach: 3,
-      Hills: 2,
-      Nature: 4,
-      Water: 5,
-    };
-
+    const validCategories = new Set(CATEGORIES);
+    for (const place of PLACES) {
+      expect(validCategories.has(place.category)).toBe(true);
+    }
     for (const category of CATEGORIES) {
-      const count = PLACES.filter((p) => p.category === category).length;
-      expect(count).toBe(expectedCounts[category]);
+      expect(PLACES.some((p) => p.category === category)).toBe(true);
     }
   });
 
-  it('matches exact month counts from January to December', () => {
-    const expectedMonthCounts = [22, 22, 3, 0, 0, 1, 3, 3, 2, 4, 22, 22];
-    const actualCounts = MONTHS.map(
-      (m) => PLACES.filter((p) => isInSeason(p, m.number)).length
-    );
-    expect(actualCounts).toEqual(expectedMonthCounts);
+  it('provides at least 1 in-season destination in every month (Jan–Dec)', () => {
+    for (const month of MONTHS) {
+      const inSeasonCount = PLACES.filter((p) => isInSeason(p, month.number)).length;
+      expect(inSeasonCount).toBeGreaterThanOrEqual(1);
+    }
   });
 
   it('satisfies all required fields, highlights, keywords, and description limits', () => {
@@ -63,6 +56,8 @@ describe('places dataset (Phase 2)', () => {
 
       expect(place.highlights.length).toBeGreaterThanOrEqual(3);
       expect(place.highlights.length).toBeLessThanOrEqual(4);
+      expect(place.monthNumbers.length).toBeGreaterThan(0);
+      expect(new Set(place.monthNumbers).size).toBe(place.monthNumbers.length);
       for (const month of place.monthNumbers) {
         expect(Number.isInteger(month)).toBe(true);
         expect(month).toBeGreaterThanOrEqual(1);

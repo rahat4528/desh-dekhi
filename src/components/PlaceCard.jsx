@@ -10,7 +10,11 @@ export function PlaceCard({ place, reason = '', headingLevel = 'h3' }) {
   return (
     <article className="place-card">
       {/* Keep SaveButtons outside the Link so buttons are never nested inside an anchor */}
-      <Link to={`/places/${place.id}`} className="place-card-link">
+      <Link
+        to={`/places/${place.id}`}
+        className="place-card-link"
+        aria-label={`View ${place.name}`}
+      >
         <PlaceImage
           place={place}
           variant="card"

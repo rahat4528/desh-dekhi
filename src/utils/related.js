@@ -1,14 +1,26 @@
+import { getCurrentMonthNumber, isInSeason } from './season';
+
+function compareBySeasonAndFeatured(a, b, monthNumber) {
+  const seasonDiff = Number(isInSeason(b, monthNumber)) - Number(isInSeason(a, monthNumber));
+  if (seasonDiff !== 0) return seasonDiff;
+  return Number(b.featured) - Number(a.featured);
+}
+
 /**
  * Returns 3 related places for a destination:
- * - the other 2 places from the same division
- * - plus 1 place from a different division with the same category (featured preferred, else first in data order)
- * Each entry includes a human-readable reason explaining why it is shown.
+ * - the other 2 places from the same division (preferring in-season, then featured)
+ * - plus 1 place from a different division with the same category (preferring in-season, then featured)
  */
-export function getRelatedPlaces(places, currentPlace) {
+export function getRelatedPlaces(
+  places,
+  currentPlace,
+  monthNumber = getCurrentMonthNumber()
+) {
   if (!currentPlace) return [];
 
   const sameDivisionOthers = places
     .filter((p) => p.division === currentPlace.division && p.id !== currentPlace.id)
+    .sort((a, b) => compareBySeasonAndFeatured(a, b, monthNumber))
     .slice(0, 2)
     .map((place) => ({
       place,
@@ -17,17 +29,20 @@ export function getRelatedPlaces(places, currentPlace) {
 
   const usedIds = new Set([currentPlace.id, ...sameDivisionOthers.map((item) => item.place.id)]);
 
-  const sameCategoryPool = places.filter(
-    (p) =>
-      !usedIds.has(p.id) &&
-      p.division !== currentPlace.division &&
-      p.category === currentPlace.category
-  );
+  const sameCategoryPool = places
+    .filter(
+      (p) =>
+        !usedIds.has(p.id) &&
+        p.division !== currentPlace.division &&
+        p.category === currentPlace.category
+    )
+    .sort((a, b) => compareBySeasonAndFeatured(a, b, monthNumber));
 
-  const crossDivisionMatch =
-    sameCategoryPool.find((p) => p.featured) ??
-    sameCategoryPool[0] ??
-    places.find((p) => !usedIds.has(p.id) && p.division !== currentPlace.division);
+  const fallbackPool = places
+    .filter((p) => !usedIds.has(p.id) && p.division !== currentPlace.division)
+    .sort((a, b) => compareBySeasonAndFeatured(a, b, monthNumber));
+
+  const crossDivisionMatch = sameCategoryPool[0] ?? fallbackPool[0];
 
   if (crossDivisionMatch) {
     const reason =

@@ -11,6 +11,18 @@ export class ErrorBoundary extends Component {
     return { hasError: true };
   }
 
+  componentDidCatch(error, info) {
+    if (typeof console !== 'undefined' && console.error) {
+      console.error('Uncaught UI error:', error, info?.componentStack);
+    }
+  }
+
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
+  }
+
   render() {
     if (this.state.hasError) {
       return (
@@ -27,6 +39,13 @@ export class ErrorBoundary extends Component {
             >
               Go to Home
             </Link>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => window.location.reload()}
+            >
+              Reload page
+            </button>
           </div>
         </main>
       );

@@ -13,7 +13,30 @@ export default function Home() {
   const [selectedMonth, setSelectedMonth] = useState(() => getCurrentMonthNumber());
   const selectedMonthName = getMonthName(selectedMonth);
   const inSeasonPlaces = getInSeasonPlaces(PLACES, selectedMonth, 6);
-  const featuredPlaces = PLACES.filter((place) => place.featured).slice(0, 6);
+  const inSeasonIds = new Set(inSeasonPlaces.map((p) => p.id));
+
+  // Avoid repeating cards already shown in "Good to visit" above:
+  // pick up to 6 remaining places across diverse divisions (featured first, then alphabetical)
+  const moreHighlights = [];
+  const usedDivisions = new Set();
+  const remaining = PLACES.filter((p) => !inSeasonIds.has(p.id)).sort(
+    (a, b) => Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name)
+  );
+  for (const place of remaining) {
+    if (!usedDivisions.has(place.division)) {
+      usedDivisions.add(place.division);
+      moreHighlights.push(place);
+      if (moreHighlights.length === 6) break;
+    }
+  }
+  if (moreHighlights.length < 6) {
+    for (const place of remaining) {
+      if (!moreHighlights.includes(place)) {
+        moreHighlights.push(place);
+        if (moreHighlights.length === 6) break;
+      }
+    }
+  }
 
   const divisionCounts = DIVISIONS.map((division) => ({
     ...division,
@@ -94,16 +117,16 @@ export default function Home() {
         <div className="container">
           <div className="section-header">
             <div>
-              <h2>Featured places</h2>
+              <h2>More places across Bangladesh</h2>
               <p className="section-subtitle">
-                Six signature destinations across heritage, beaches, hills, and nature.
+                Diverse heritage, coastal, and nature picks from across the divisions.
               </p>
             </div>
             <Link to="/places" className="section-link">
               Explore all {PLACES.length} places →
             </Link>
           </div>
-          <PlaceGrid places={featuredPlaces} />
+          <PlaceGrid places={moreHighlights} />
         </div>
       </section>
 

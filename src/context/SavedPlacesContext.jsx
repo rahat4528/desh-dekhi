@@ -1,40 +1,55 @@
 import { createContext, useCallback, useEffect, useState } from 'react';
 import { PLACES } from '../data/places';
 
-const WISHLIST_KEY = 'jk_wishlist';
-const VISITED_KEY = 'jk_visited';
+const WISHLIST_KEY = 'dd_wishlist';
+const VISITED_KEY = 'dd_visited';
+const LEGACY_WISHLIST_KEY = 'jk_wishlist';
+const LEGACY_VISITED_KEY = 'jk_visited';
 const VALID_PLACE_IDS = new Set(PLACES.map((place) => place.id));
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const SavedPlacesContext = createContext(null);
 
+function parseIdList(raw) {
+  if (!raw) return [];
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed)) return [];
+  const uniqueValid = [];
+  const seen = new Set();
+  for (const item of parsed) {
+    if (typeof item === 'string' && VALID_PLACE_IDS.has(item) && !seen.has(item)) {
+      seen.add(item);
+      uniqueValid.push(item);
+    }
+  }
+  return uniqueValid;
+}
+
 /**
- * Safely reads a list of known place IDs from localStorage.
- * Corrupted JSON, non-array values, and unknown IDs are ignored so bad storage never crashes the app.
+ * Safely reads saved IDs from localStorage, migrating legacy jk_* keys once if present.
+ * Corrupted JSON, non-array values, and unknown IDs are ignored so bad storage never crashes.
  */
-function readSavedIds(storageKey) {
+function readSavedIds(storageKey, legacyKey) {
   try {
     const raw = window.localStorage.getItem(storageKey);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const uniqueValid = [];
-    const seen = new Set();
-    for (const item of parsed) {
-      if (typeof item === 'string' && VALID_PLACE_IDS.has(item) && !seen.has(item)) {
-        seen.add(item);
-        uniqueValid.push(item);
+    if (raw !== null) {
+      return parseIdList(raw);
+    }
+    if (legacyKey) {
+      const legacyRaw = window.localStorage.getItem(legacyKey);
+      if (legacyRaw !== null) {
+        const migrated = parseIdList(legacyRaw);
+        window.localStorage.setItem(storageKey, JSON.stringify(migrated));
+        window.localStorage.removeItem(legacyKey);
+        return migrated;
       }
     }
-    return uniqueValid;
+    return [];
   } catch {
     return [];
   }
 }
 
-/**
- * Safely persists an ID array to localStorage (ignores private-mode or quota errors).
- */
 function writeSavedIds(storageKey, ids) {
   try {
     window.localStorage.setItem(storageKey, JSON.stringify(ids));
@@ -44,8 +59,12 @@ function writeSavedIds(storageKey, ids) {
 }
 
 export function SavedPlacesProvider({ children }) {
-  const [wishlistIds, setWishlistIds] = useState(() => readSavedIds(WISHLIST_KEY));
-  const [visitedIds, setVisitedIds] = useState(() => readSavedIds(VISITED_KEY));
+  const [wishlistIds, setWishlistIds] = useState(() =>
+    readSavedIds(WISHLIST_KEY, LEGACY_WISHLIST_KEY)
+  );
+  const [visitedIds, setVisitedIds] = useState(() =>
+    readSavedIds(VISITED_KEY, LEGACY_VISITED_KEY)
+  );
 
   useEffect(() => {
     writeSavedIds(WISHLIST_KEY, wishlistIds);
@@ -77,9 +96,15 @@ export function SavedPlacesProvider({ children }) {
 
   const toggleVisited = useCallback((placeId) => {
     if (!VALID_PLACE_IDS.has(placeId)) return;
-    setVisitedIds((prev) =>
-      prev.includes(placeId) ? prev.filter((id) => id !== placeId) : [...prev, placeId]
-    );
+    setVisitedIds((prev) => {
+      const adding = !prev.includes(placeId);
+      if (adding) {
+        // Once a destination is marked visited, remove it from the wishlist to prevent overlap
+        setWishlistIds((wishPrev) => wishPrev.filter((id) => id !== placeId));
+        return [...prev, placeId];
+      }
+      return prev.filter((id) => id !== placeId);
+    });
   }, []);
 
   const isWishlisted = useCallback(

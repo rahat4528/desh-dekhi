@@ -91,7 +91,9 @@ export default function PlaceDetails() {
           <h2 id="best-time-heading">Best time to visit</h2>
           <p className="season-summary">
             <strong>{place.bestSeason}</strong>
-            <span className="season-months-text"> ({place.bestMonths})</span>
+            {!place.bestSeason.toLowerCase().includes(place.bestMonths.toLowerCase()) && (
+              <span className="season-months-text"> ({place.bestMonths})</span>
+            )}
           </p>
           <MonthStrip monthNumbers={place.monthNumbers} />
         </section>

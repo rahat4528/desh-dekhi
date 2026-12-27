@@ -5,26 +5,34 @@ export function MonthStrip({ monthNumbers = [] }) {
   const goodMonths = new Set(monthNumbers);
 
   return (
-    <div className="month-strip" role="list" aria-label="Best months to visit">
+    <ul className="month-strip" aria-label="Best months to visit">
       {MONTHS.map((month) => {
         const isGood = goodMonths.has(month.number);
         const isCurrent = month.number === currentMonth;
 
         return (
-          <div
+          <li
             key={month.number}
-            role="listitem"
             className={`month-box ${isGood ? 'is-good' : ''} ${isCurrent ? 'is-current' : ''}`}
-            aria-label={`${month.name}: ${isGood ? 'Recommended' : 'Off-peak'}${isCurrent ? ' (Current month)' : ''}`}
           >
-            <span className="month-short">{month.short}</span>
-            <span className="month-status" aria-hidden="true">
-              {isGood ? '✓ Good' : '—'}
+            <span className="visually-hidden">{month.name}: </span>
+            <span className="month-short" aria-hidden="true">
+              {month.short}
             </span>
-            {isCurrent && <span className="month-now-tag">Now</span>}
-          </div>
+            <span className="month-status">
+              <span aria-hidden="true">{isGood ? '✓ Good' : '—'}</span>
+              <span className="visually-hidden">
+                {isGood ? 'Recommended' : 'Off-peak'}
+              </span>
+            </span>
+            {isCurrent && (
+              <span className="month-now-tag">
+                Now<span className="visually-hidden"> (Current month)</span>
+              </span>
+            )}
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

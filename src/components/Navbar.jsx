@@ -6,12 +6,14 @@ import { ThemeToggle } from './ThemeToggle';
 export function Navbar() {
   const { pathname } = useLocation();
   const [openPath, setOpenPath] = useState(null);
-  const { wishlistIds } = useSavedPlaces();
+  const { wishlistIds, visitedIds } = useSavedPlaces();
   const menuButtonRef = useRef(null);
+  const headerRef = useRef(null);
 
   const menuOpen = openPath === pathname;
+  const totalSaved = wishlistIds.length + visitedIds.length;
 
-  // Close mobile menu on Escape and when viewport widens to desktop layout
+  // Close mobile menu on Escape, outside click, and when viewport widens to desktop layout
   useEffect(() => {
     if (!menuOpen) return undefined;
 
@@ -19,6 +21,12 @@ export function Navbar() {
       if (event.key === 'Escape') {
         setOpenPath(null);
         menuButtonRef.current?.focus();
+      }
+    }
+
+    function handlePointerDown(event) {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpenPath(null);
       }
     }
 
@@ -30,12 +38,14 @@ export function Navbar() {
     }
 
     document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     if (wideMedia) {
       wideMedia.addEventListener('change', handleWideChange);
     }
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       if (wideMedia) {
         wideMedia.removeEventListener('change', handleWideChange);
       }
@@ -46,7 +56,7 @@ export function Navbar() {
     isActive ? 'nav-link nav-link-active' : 'nav-link';
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="Desh Dekhi Home">
           <span className="brand-mark" aria-hidden="true" />
@@ -89,8 +99,13 @@ export function Navbar() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/my-places" className={navLinkClass} onClick={() => setOpenPath(null)}>
-                My Places ({wishlistIds.length})
+              <NavLink
+                to="/my-places"
+                className={navLinkClass}
+                aria-label={`My Places (${wishlistIds.length} wishlisted, ${visitedIds.length} visited)`}
+                onClick={() => setOpenPath(null)}
+              >
+                My Places ({totalSaved})
               </NavLink>
             </li>
             <li>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const THEME_KEY = 'jk_theme';
+const THEME_KEY = 'dd_theme';
+const LEGACY_THEME_KEY = 'jk_theme';
 
 function getSystemTheme() {
   if (typeof window === 'undefined' || !window.matchMedia) return 'light';
@@ -10,7 +11,15 @@ function getSystemTheme() {
 function readStoredTheme() {
   try {
     const value = window.localStorage.getItem(THEME_KEY);
-    return value === 'light' || value === 'dark' ? value : null;
+    if (value === 'light' || value === 'dark') return value;
+
+    const legacy = window.localStorage.getItem(LEGACY_THEME_KEY);
+    if (legacy === 'light' || legacy === 'dark') {
+      window.localStorage.setItem(THEME_KEY, legacy);
+      window.localStorage.removeItem(LEGACY_THEME_KEY);
+      return legacy;
+    }
+    return null;
   } catch {
     return null;
   }

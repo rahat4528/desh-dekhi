@@ -1,27 +1,47 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DIVISIONS, PLACES } from '../data/places';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useSavedPlaces } from '../hooks/useSavedPlaces';
 import { PlaceGrid } from '../components/PlaceGrid';
 
+const PLACE_BY_ID = new Map(PLACES.map((place) => [place.id, place]));
+
 export default function MyPlaces() {
   useDocumentTitle('My Places');
   const [activeTab, setActiveTab] = useState('wishlist');
   const { wishlistIds, visitedIds } = useSavedPlaces();
+  const wishlistTabRef = useRef(null);
+  const visitedTabRef = useRef(null);
 
-  const wishlistPlaces = PLACES.filter((place) => wishlistIds.includes(place.id));
-  const visitedPlaces = PLACES.filter((place) => visitedIds.includes(place.id));
+  // Render in the user's saved order rather than raw dataset order
+  const wishlistPlaces = wishlistIds.map((id) => PLACE_BY_ID.get(id)).filter(Boolean);
+  const visitedPlaces = visitedIds.map((id) => PLACE_BY_ID.get(id)).filter(Boolean);
 
   const visitedDivisions = new Set(visitedPlaces.map((place) => place.division)).size;
   const totalPlaces = PLACES.length;
   const totalDivisions = DIVISIONS.length;
   const progressPercent = totalPlaces > 0 ? Math.round((visitedPlaces.length / totalPlaces) * 100) : 0;
 
+  function selectAndFocusTab(nextTab) {
+    setActiveTab(nextTab);
+    if (nextTab === 'wishlist') {
+      wishlistTabRef.current?.focus();
+    } else {
+      visitedTabRef.current?.focus();
+    }
+  }
+
   function handleTabKeyDown(event) {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
-      setActiveTab((prev) => (prev === 'wishlist' ? 'visited' : 'wishlist'));
+      selectAndFocusTab(activeTab === 'wishlist' ? 'visited' : 'wishlist');
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      selectAndFocusTab('wishlist');
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      selectAndFocusTab('visited');
     }
   }
 
@@ -59,6 +79,7 @@ export default function MyPlaces() {
 
       <div className="tabs-bar" role="tablist" aria-label="Saved destination lists">
         <button
+          ref={wishlistTabRef}
           id="tab-wishlist"
           type="button"
           role="tab"
@@ -72,6 +93,7 @@ export default function MyPlaces() {
           Wishlist ({wishlistPlaces.length})
         </button>
         <button
+          ref={visitedTabRef}
           id="tab-visited"
           type="button"
           role="tab"
@@ -103,8 +125,8 @@ export default function MyPlaces() {
             </h2>
             <p>
               {activeTab === 'wishlist'
-                ? 'Open any destination page and select "Add to wishlist" to save it here for your next trip.'
-                : 'Once you visit a destination, open its page and select "Mark as visited" to track your progress across Bangladesh.'}
+                ? 'Open any destination page or click Wishlist on a card to save places for your next trip.'
+                : 'Once you visit a destination, mark it as Visited to track your progress across Bangladesh.'}
             </p>
             <Link to="/places" className="btn btn-primary">
               Explore all places

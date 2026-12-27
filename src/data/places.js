@@ -114,7 +114,7 @@ export const PLACES = [
     howToReach:
       'Accessible by road and highway bus from Dhaka toward Mograpara in Narayanganj, followed by local rickshaw or auto-rickshaw.',
     featured: false,
-    keywords: ['Panam'],
+    keywords: ['Panam', 'Panam Nagar'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -144,7 +144,7 @@ export const PLACES = [
     howToReach:
       "Reachable from Dhaka or Chattogram by long-distance bus, train, or domestic flight to Cox's Bazar.",
     featured: true,
-    keywords: ['Coxsbazar'],
+    keywords: ['Coxsbazar', 'Inani', 'Himchari'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -160,9 +160,9 @@ export const PLACES = [
       'Bangladesh’s only coral-bearing island in the Bay of Bengal, known for clear shallow waters and coconut groves.',
     fullDescription:
       'Saint Martin Island, locally called Narikel Jinjira, is a small island at the southernmost tip of Bangladesh surrounded by the clear turquoise waters of the Bay of Bengal. Known for its coral outcrops, coconut palms, and peaceful island paths with minimal motor traffic, it offers a slower coastal pace than the mainland. Visitors walk along the western beach at sunset, explore rocky tide pools toward Cheradip at low tide, and observe traditional fishing boats moored in the harbor. Because rough seas during the monsoon make boat crossings unsafe and access is strictly regulated, visits are concentrated in the calm winter window. Clear dry weather lets travelers enjoy calm sea crossings, stargazing on quiet nights, and clear shoreline views before seasonal closures take effect.',
-    bestSeason: WINTER_SEASON,
-    bestMonths: WINTER_MONTHS_TEXT,
-    monthNumbers: WINTER_MONTHS,
+    bestSeason: 'November to mid-March',
+    bestMonths: 'November to mid-March',
+    monthNumbers: [11, 12, 1, 2, 3],
     highlights: [
       'Clear coastal water and coral rock formations',
       'Tidal walk toward neighboring Cheradip islet',
@@ -172,9 +172,9 @@ export const PLACES = [
     howToReach:
       "Tourist ships depart from authorized mainland terminals near Cox's Bazar during the open season.",
     featured: false,
-    keywords: ['St Martin', 'Narikel Jinjira'],
+    keywords: ['St Martin', 'Narikel Jinjira', 'Cheradip'],
     travelNote:
-      'The government limits tourist access to a set season and requires a travel pass. For 2026-27 the window is 1 November 2026 to 15 March 2027. Rules can change, so check before planning.',
+      'The government limits tourist access to a set season and requires a travel pass. For 2026-27 the window is 1 November 2026 to 15 March 2027 (last checked 27 December 2026). Rules can change, so check before planning.',
     image: '',
     imageCredit: '',
   },
@@ -201,9 +201,9 @@ export const PLACES = [
     howToReach:
       'Reach Khagrachhari town by bus from Dhaka or Chattogram, then continue up the hill road by four-wheel-drive jeep.',
     featured: true,
-    keywords: [],
+    keywords: ['Khagrachhari', 'Ruilui', 'Konglak'],
     travelNote:
-      'Road access is usually through Khagrachhari and can be affected by local conditions. Check before travelling.',
+      'Road access is usually through Khagrachhari and can be affected by local conditions (last checked 27 December 2026). Check before travelling.',
     image: '',
     imageCredit: '',
   },
@@ -214,10 +214,10 @@ export const PLACES = [
     name: 'Sundarbans',
     nameBn: 'সুন্দরবন',
     division: 'Khulna',
-    district: 'Bagerhat / Khulna region',
+    district: 'Bagerhat / Khulna / Satkhira region',
     category: 'Nature',
     shortDescription:
-      'The world’s largest mangrove forest, woven with tidal rivers, mudflats, and rich coastal wildlife.',
+      'A vast mangrove forest across southwestern Bangladesh, woven with tidal rivers, mudflats, and rich coastal wildlife.',
     fullDescription:
       'The Sundarbans spans the southwestern delta where the Ganges, Brahmaputra, and Meghna rivers meet the Bay of Bengal, forming the largest contiguous mangrove forest on earth. A UNESCO World Heritage Site, it is an intricate maze of winding tidal creeks, mudbanks, and dense stands of sundari and golpata trees. Visitors typically travel aboard river vessels from Khulna or Mongla, waking to bird calls along narrow canals and visiting designated spots such as Karamjal, Harbaria, Kotka, or Kochikhali. Spotted deer, estuarine crocodiles, monkeys, kingfishers, and the elusive Royal Bengal Tiger inhabit this delicate ecosystem. Winter from November to February offers calm rivers, lower humidity, fewer mosquitoes, and clear mornings that make boat cruising and forest boardwalk trails comfortable and rewarding.',
     bestSeason: WINTER_SEASON,
@@ -230,11 +230,11 @@ export const PLACES = [
       'Coastal grasslands and quiet beaches near Kotka',
     ],
     howToReach:
-      'Travel to Khulna or Mongla by bus, train, or regional flight via Jashore, then board an authorized river vessel.',
+      'Travel to Khulna, Mongla, or Satkhira by bus, train, or regional flight via Jashore, then board an authorized river vessel.',
     featured: true,
-    keywords: ['Sunderban', 'Sundorbon'],
+    keywords: ['Sunderban', 'Sundorbon', 'Satkhira', 'Mongla'],
     travelNote:
-      'Visits need Forest Department permission, usually arranged through a tour operator. Check current seasonal closures.',
+      'Visits need Forest Department permission, usually arranged through a tour operator (last checked 27 December 2026). Check current seasonal closures.',
     image: '',
     imageCredit: '',
   },
@@ -335,9 +335,9 @@ export const PLACES = [
       'Bangladesh’s oldest museum, housing a remarkable collection of ancient Bengal sculptures, manuscripts, and inscriptions.',
     fullDescription:
       'Established in 1910 in Rajshahi, the Varendra Research Museum is the oldest museum in Bangladesh and a major center for the study of ancient Bengal and South Asian history. Founded by Kumar Sarat Kumar Ray and scholars of the Varendra Research Society, the museum occupies a distinctive red-brick building adorned with motifs inspired by medieval Bengal art. Its galleries display an extraordinary array of black basalt Hindu and Buddhist sculptures from the Pala and Sena periods, terracotta plaques from Paharpur and Mahasthangarh, ancient coins, stone inscriptions, and rare Sanskrit and Bangla manuscripts. Now maintained by the University of Rajshahi, it attracts students, historians, and curious travelers alike. Visiting in winter makes combining the museum with outdoor walks around Rajshahi’s Padma riverbank especially comfortable.',
-    bestSeason: 'November to February',
-    bestMonths: WINTER_MONTHS_TEXT,
-    monthNumbers: WINTER_MONTHS,
+    bestSeason: 'Year-round (Winter, November to February, is coolest outdoors)',
+    bestMonths: 'January to December',
+    monthNumbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     highlights: [
       'Pala and Sena period black basalt stone sculptures',
       'Terracotta art from Paharpur and ancient Varendra sites',
@@ -415,7 +415,7 @@ export const PLACES = [
     name: 'Floating Guava Market',
     nameBn: 'ভাসমান পেয়ারা বাজার',
     division: 'Barishal',
-    district: 'Jhalokathi',
+    district: 'Jhalokathi / Pirojpur region',
     category: 'Water',
     shortDescription:
       'A lively monsoon canal market in Bhimruli where local farmers sell freshly harvested guavas directly from wooden boats.',
@@ -433,7 +433,7 @@ export const PLACES = [
     howToReach:
       'Travel to Barishal or Jhalokathi by bus or river launch, then continue by local road transport and wooden boat.',
     featured: false,
-    keywords: [],
+    keywords: ['Bhimruli', 'Pirojpur', 'Atghar', 'Kuriana'],
     travelNote: '',
     image: '',
     imageCredit: '',
@@ -446,9 +446,9 @@ export const PLACES = [
     district: 'Barishal',
     category: 'Water',
     shortDescription:
-      'The largest historic artificial pond in southern Bangladesh, surrounded by coconut trees and a small central island.',
+      'A large historic artificial pond in southern Bangladesh, surrounded by coconut trees and a small central island.',
     fullDescription:
-      'Located in Madhabpasha under Babuganj upazila near Barishal city, Durga Sagar is the largest man-made dighi (water reservoir) in southern Bangladesh. Excavated in the late eighteenth century by Rani Durgabati of the Chandradwip estate to provide fresh water for local residents, the vast square water body spans wide tranquil waters with a small tree-covered island rising near its center. Wide grass embankments shaded by coconut palms, banyan trees, and flowering shrubs encircle the lake, creating a peaceful picnic and walking spot away from city noise. During the winter season from November to February, migratory birds occasionally gather on the water and the central islet while cool, dry weather makes walking the full perimeter trail pleasant for families and travelers.',
+      'Located in Madhabpasha under Babuganj upazila near Barishal city, Durga Sagar is a major historic man-made dighi (water reservoir) in southern Bangladesh. Excavated in the late eighteenth century to provide fresh water for local residents, the expansive square water body spans tranquil waters with a small tree-covered island rising near its center. Wide grass embankments shaded by coconut palms, banyan trees, and flowering shrubs encircle the lake, creating a peaceful picnic and walking spot away from city noise. During the winter season from November to February, migratory birds occasionally gather on the water and the central islet while cool, dry weather makes walking the full perimeter trail pleasant for families and travelers.',
     bestSeason: WINTER_SEASON,
     bestMonths: WINTER_MONTHS_TEXT,
     monthNumbers: WINTER_MONTHS,
@@ -476,9 +476,9 @@ export const PLACES = [
     district: 'Sylhet',
     category: 'Nature',
     shortDescription:
-      'A rare freshwater swamp forest near Sylhet where visitors glide in small boats beneath submerged green canopies.',
+      'A prominent freshwater swamp forest near Sylhet where visitors glide in small boats beneath submerged green canopies.',
     fullDescription:
-      'Ratargul Swamp Forest in Gowainghat upazila of Sylhet is one of the very few freshwater swamp forests in the world. Fed by the Gowain River and surrounding haor wetlands, the forest transforms dramatically when monsoon rains swell the water level, submerging the lower trunks of native koroch and hijal trees. Visitors glide quietly through the shaded green canopy aboard small hand-rowed wooden boats, listening to birds, spotting monkeys in the branches, and climbing the forest watchtower for an aerial view of the emerald treetops. Outside the rainy season the forest floor dries out and loses its signature floating atmosphere, so June to September is the best time to experience Ratargul in full water—with calm morning rides offering soft light and mirror-like reflections on the water.',
+      'Ratargul Swamp Forest in Gowainghat upazila of Sylhet is a rare freshwater swamp forest in Bangladesh. Fed by the Gowain River and surrounding wetlands, the forest transforms dramatically when monsoon rains swell the water level, submerging the lower trunks of native koroch and hijal trees. Visitors glide quietly through the shaded green canopy aboard small hand-rowed wooden boats, listening to birds, spotting wildlife in the branches, and climbing the forest watchtower for an elevated view of the emerald treetops. Outside the rainy season the forest floor dries out and loses its signature floating atmosphere, so June to September is the best time to experience Ratargul in full water—with calm morning rides offering soft light and clear reflections on the water.',
     bestSeason: 'Monsoon, June to September',
     bestMonths: 'June to September',
     monthNumbers: [6, 7, 8, 9],
@@ -620,7 +620,7 @@ export const PLACES = [
     shortDescription:
       'A serene lakeside park built around Bangladesh’s largest man-made historic water tank in Dinajpur.',
     fullDescription:
-      'Ramsagar National Park in Dinajpur centers on Ramsagar Dighi, the largest excavated historic water tank in Bangladesh. Dug in the mid-eighteenth century under Raja Ram Nath to relieve local drought and ensure clean drinking water, the expansive lake is framed by green tree-covered embankments, shaded walking trails, and quiet picnic lawns. The surrounding park area protects a modest woodland habitat where visitors can walk beneath tall shade trees, view a small deer enclosure, and watch waterbirds settle across the calm surface. It pairs easily with a day trip to Kantajew Temple and Dinajpur Rajbari. During winter from November to February, cool mornings and mild afternoons make cycling or walking along the long lakeside paths comfortable without intense heat or summer rain.',
+      'Ramsagar National Park in Dinajpur centers on Ramsagar Dighi, a vast excavated historic water tank celebrated as the largest man-made tank in Bangladesh. Dug in the mid-eighteenth century under Raja Ram Nath to relieve local drought and provide clean drinking water, the expansive lake is framed by green tree-covered embankments, shaded walking trails, and quiet picnic lawns. The surrounding park protects a calm woodland habitat where visitors walk beneath tall shade trees and watch waterbirds settle across the tranquil water surface. It pairs easily with a day trip to Kantajew Temple and other Dinajpur heritage landmarks. During winter from November to February, cool mornings and mild afternoons make cycling or walking along the long lakeside paths comfortable without intense summer heat or monsoon rain.',
     bestSeason: WINTER_SEASON,
     bestMonths: WINTER_MONTHS_TEXT,
     monthNumbers: WINTER_MONTHS,
@@ -707,9 +707,9 @@ export const PLACES = [
       'A riverside art museum in Mymensingh dedicated to the life and paintings of Shilpacharya Zainul Abedin.',
     fullDescription:
       'Situated inside the shaded parkland along the Old Brahmaputra River in Mymensingh town, the Shilpacharya Zainul Abedin Sangrahashala celebrates the life and art of Bangladesh’s pioneering modern artist. Founded in 1975 in a historic riverside bungalow, the museum preserves original oil paintings, watercolors, charcoal sketches, and personal belongings that document rural Bengal, river life, and the artist’s powerful human studies. After viewing the calm gallery rooms, visitors often stroll through the adjoining Zainul Abedin Park beneath tall trees overlooking the Old Brahmaputra’s tranquil curves. While the indoor galleries are enjoyable throughout the year, the cooler winter months from November to February make walking the riverbank paths and combining the museum with nearby Shashi Lodge an unhurried cultural outing.',
-    bestSeason: 'November to February',
-    bestMonths: WINTER_MONTHS_TEXT,
-    monthNumbers: WINTER_MONTHS,
+    bestSeason: 'Year-round (Winter, November to February, is coolest outdoors)',
+    bestMonths: 'January to December',
+    monthNumbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     highlights: [
       'Original paintings and sketches by Shilpacharya Zainul Abedin',
       'Historic museum building beside the Old Brahmaputra River',

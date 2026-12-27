@@ -18,6 +18,9 @@ export function SearchBar({ value, onChange, id = 'places-search', label = 'Sear
   }, [value]);
 
   function emitChange(nextValue) {
+    if (pendingValuesRef.current.size > 20) {
+      pendingValuesRef.current.clear();
+    }
     pendingValuesRef.current.add(nextValue);
     onChange(nextValue);
   }

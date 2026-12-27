@@ -10,8 +10,8 @@ export default function About() {
       <header className="page-header">
         <h1>About Desh Dekhi <span lang="bn">(দেশ দেখি)</span></h1>
         <p className="page-lead">
-          Let&apos;s see our country — a season-wise travel guide to Bangladesh built as a frontend
-          portfolio project.
+          Find where to go in Bangladesh, and when — a season-wise travel guide built by Mahamudol
+          Hasan Rahat.
         </p>
       </header>
 
@@ -38,10 +38,10 @@ export default function About() {
         <section className="about-card">
           <h2>Key features</h2>
           <ul className="about-list">
-            <li>Bilingual English and Bangla search with Unicode NFC normalization.</li>
+            <li>Tokenized bilingual English and Bangla search with Unicode NFC normalization.</li>
             <li>Combined filtering by division, category, travel month, and sort order.</li>
             <li>URL query parameters as the single source of truth for shareable filter links.</li>
-            <li>12-month season strip, travel notes, and same-division recommendations on detail pages.</li>
+            <li>12-month season strip, travel notes, and seasonal recommendations on detail pages.</li>
             <li>Wishlist and visited tracker persisted locally in the browser.</li>
             <li>System-aware light and dark mode with accessible keyboard navigation.</li>
           </ul>
@@ -52,27 +52,33 @@ export default function About() {
           <ul className="about-list">
             <li>React 19 and Vite for a fast single-page application.</li>
             <li>React Router DOM for client-side routing and URL-synced filters.</li>
-            <li>Plain CSS3 with custom properties for responsive layout and dark mode.</li>
+            <li>Plain CSS3 with custom properties (`light-dark()`) for responsive theming.</li>
             <li>React Context + localStorage for saving wishlist and visited destinations.</li>
-            <li>Vitest for unit testing filtering, season, and dataset invariants.</li>
+            <li>Vitest and React Testing Library for unit and component verification.</li>
           </ul>
         </section>
 
         <section className="about-card">
-          <h2>What I learned</h2>
+          <h2>Author &amp; What I learned</h2>
           <p>
-            Building Desh Dekhi taught me how to keep UI state clean by deriving filtered results
-            during render from URL search parameters instead of duplicating state in effects. I also
-            practised handling Bangla Unicode normalization for search, guarding localStorage reads
-            against malformed data, and structuring semantic HTML with accessible keyboard states.
+            Built as an undergraduate CSE portfolio project by{' '}
+            <strong>Mahamudol Hasan Rahat</strong>. Working on Desh Dekhi taught me how to keep UI
+            state clean by deriving filtered results during render from URL search parameters, preserve
+            cursor and Bangla IME state in live search inputs, and harden localStorage reads against
+            corrupted or blocked browser storage.
           </p>
           <div className="about-cta">
             <Link to="/places" className="btn btn-primary">
               Browse destinations
             </Link>
-            <Link to="/my-places" className="btn btn-outline">
-              View My Places
-            </Link>
+            <a
+              href="https://github.com/rahat4528/desh-dekhi"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline"
+            >
+              View on GitHub
+            </a>
           </div>
         </section>
       </div>
